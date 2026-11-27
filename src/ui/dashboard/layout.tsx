@@ -19,6 +19,7 @@ export default async function DashboardRootLayoutUI({
 			<ClientDashboardNavTab postTypeSlug={settings.comic_type_name_slug} href="/dashboard" icon="gaugeHigh">Dashboard</ClientDashboardNavTab>
 			{userCanUpdateSettings &&
 				<>
+					<ClientDashboardNavTab postTypeSlug={settings.comic_type_name_slug} href="/dashboard/content" icon="fileLines">Content</ClientDashboardNavTab>
 					<ClientDashboardNavTab postTypeSlug={settings.comic_type_name_slug} href="/dashboard/theme" icon="gear">Theme</ClientDashboardNavTab>
 					<ClientDashboardNavTab postTypeSlug={settings.comic_type_name_slug} href="/dashboard/settings" icon="gear">Settings</ClientDashboardNavTab>
 				</>
