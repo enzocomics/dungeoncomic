@@ -14,6 +14,7 @@ import { ImageCollection } from "@/lib/directus/schema"
 import { verifySession } from "@/data/session"
 import { Textarea } from "@/components/input/textarea"
 import SingleAvatarField from "./list-field-avatar"
+import SingleImageField from "./list-field-image"
 
 /**----------------------------------- */
 // TYPES
@@ -47,6 +48,7 @@ type FieldProperties = {
 		suffix?: string
 	},
 	textarea: {
+		initialRows?: number
 		validate?: boolean
 		maxLength?: number
 	},
@@ -71,6 +73,7 @@ type FieldProperties = {
 			name: string
 			value: string | number
 		}[],
+		ui?: "combobox"
 	},
 	selectFont: {
 		options: {
@@ -86,6 +89,7 @@ type FieldProperties = {
 	},
 	image: {
 		validate?: boolean
+		ui?: "avatar" | string
 		object: ImageCollection | null
 	},
 	avatar: {
@@ -201,13 +205,26 @@ export function ListFields({
 					disabled = true
 				}
 			}
-			if (singleField.type === "image" && singleField.title == "Avatar")
-				return <SingleAvatarField
-					key={index}
-					singleField={singleField}
-					fieldset={fieldset && fieldset[name]}
-				/>
-			else if (singleField.type !== "blank")
+			if (singleField.type === "image") {
+				switch (singleField.ui) {
+					// case ("avatar"):
+					// 	return <SingleAvatarField
+					// 		key={index}
+					// 		singleField={singleField}
+					// 		fieldset={fieldset && fieldset[name]}
+					// 	/>
+					// 	break
+					default:
+						return <SingleImageField
+							key={index}
+							singleField={singleField}
+							fieldname={name}
+							ui={singleField.ui}
+							fieldset={fieldset && fieldset[name]}
+						/>
+
+				}
+			} else if (singleField.type !== "blank")
 				return <Field key={index} disabled={disableAll || disabled} className={clsx(
 					singleField.width == "full" && [
 						"md:col-span-2",
@@ -252,7 +269,7 @@ export function ListFields({
 							// id={fieldset && fieldset[name].name}
 							name={fieldset && fieldset[name].name}
 							key={fieldset && fieldset[name].key}
-							rows={3}
+							rows={singleField.initialRows || 3}
 							maxLength={singleField.maxLength || 1280}
 							defaultValue={singleField.value}
 							required={!singleField.optional}
@@ -313,22 +330,29 @@ export function ListFields({
 					{
 						singleField.type === "select" &&
 						<>
-							<Select
-								// id={fieldset && fieldset[name].name}
-								name={fieldset && fieldset[name].name}
-								defaultValue={singleField.value}
-								inputRefs={inputRefs}
-								required={!singleField.optional}
-								aria-required={!singleField.optional}
-							>
-								{singleField.options.map((o, i) => (
-									<option key={i}
-										value={(o.value)}
-									>
-										{o.name}
-									</option>
-								))}
-							</Select>
+							{singleField.ui === "combobox" &&
+								<>
+									asdf
+								</>
+							}
+							{!singleField.ui &&
+								<Select
+									// id={fieldset && fieldset[name].name}
+									name={fieldset && fieldset[name].name}
+									defaultValue={singleField.value}
+									inputRefs={inputRefs}
+									required={!singleField.optional}
+									aria-required={!singleField.optional}
+								>
+									{singleField.options.map((o, i) => (
+										<option key={i}
+											value={(o.value)}
+										>
+											{o.name}
+										</option>
+									))}
+								</Select>
+							}
 						</>
 					}
 
