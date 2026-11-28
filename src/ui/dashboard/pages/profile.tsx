@@ -63,11 +63,14 @@ const getDetailFields = async () => {
 	const session = await verifySession()
 	return {
 		// Details
-		// TODO: Avatar
 		avatar: {
-			title: "Avatar",
-			description: "",
+			title: "",
+			description: "**Avatar Recommendations**:\n" +
+				"- Square aspect ratio (1:1)\n" +
+				"- JPEG | PNG | GIF | WEBP\n" +
+				"- 1MB max",
 			type: "image",
+			ui: "avatar",
 			width: "full",
 			object: session?.avatar as ImageCollection,
 		},
