@@ -424,14 +424,17 @@ export default function ClientPlatformNav({
 								// Transitions
 								"transition-all",
 								"ease-in-out",
+								"data-closed:-left-full",
+								"md:data-closed:left-auto",
 								"data-closed:opacity-0",
 								"data-closed:duration-300",
-								"data-closed:scale-90",
+								"md:data-closed:scale-90",
 								"opacity-100",
 								"data-open:duration-none",
 								"scale-100",
 								// Position
-								"origin-top-left",
+								"origin-left",
+								"md:origin-top-left",
 								"left-0",
 								"md:left-6",
 								hasBanner ? [ // BANNER
