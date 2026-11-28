@@ -66,7 +66,7 @@ const getDetailFields = async () => {
 		// Details
 		homepage_content: {
 			title: "Homepage",
-			description: "**Not visible on** <brThe content of your homepage.",
+			description: "*(Hidden in Single Creator/Single Comic Mode)* <brThe content of your homepage.",
 			width: "full",
 			type: "textarea",
 			value: String(settings.homepage_content) || "",
