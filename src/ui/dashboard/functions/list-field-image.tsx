@@ -12,17 +12,20 @@ import Image from "next/image"
 import { directusURL } from "@/data/env"
 
 export default function SingleImageField({
+	fieldname,
 	fieldset,
 	singleField,
 	ui
 }: {
+	fieldname?: string
 	fieldset?: FieldMetadata<unknown, Record<string, Record<string, unknown>>, string[]>
 	singleField?: ListFieldsField
-	ui?: "avatar"
+	ui?: "avatar" | string
 }) {
 
 	const isAvatar = !!(ui === "avatar")
 	const imageType = isAvatar ? "avatar" : "image"
+
 
 	const imageInputRef = useRef<HTMLInputElement>(null)
 
@@ -73,6 +76,7 @@ export default function SingleImageField({
 				{(hasImage || (!hasImage && isImagePreviewing)) && imagePreview !== null ?
 					<div className={clsx(
 						"grid",
+						isAvatar && "place-content-center",
 					)}>
 						<div className={clsx(
 							"relative",
@@ -87,7 +91,7 @@ export default function SingleImageField({
 								"w-full",
 								"rounded",
 								"bg-neutral-500/50",
-								"place-content-center",
+								// "place-content-center",
 								"dark:border-white/10",
 							],
 							"grid",
@@ -107,6 +111,7 @@ export default function SingleImageField({
 										"rounded",
 										"object-cover"
 									] : [
+										"w-full",
 										"aspect-video",
 										"object-contain"
 									]
@@ -150,8 +155,8 @@ export default function SingleImageField({
 							isAvatar ? [
 								"min-w-32",
 								"aspect-square",
-								"md:min-w-24",
-								"lg:min-w-32",
+								"md:w-24",
+								"lg:w-32",
 							] : [
 								"w-full",
 								// "aspect-video",
@@ -219,11 +224,11 @@ export default function SingleImageField({
 		{clearImage &&
 			<>
 				<input type="hidden"
-					name="image_file_clear"
+					name={`${fieldname}_file_clear`}
 					value="true"
 				/>
 				<input type="hidden"
-					name="image_id"
+					name={`${fieldname}_id`}
 					defaultValue={imageObject?.id}
 				/>
 			</>
