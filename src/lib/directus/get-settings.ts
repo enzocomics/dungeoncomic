@@ -43,6 +43,7 @@ export const getSettings = async () => {
 				},
 				{
 					project_thumbnail: [
+						"id",
 						"filename_disk",
 						"type",
 						"width",
@@ -52,6 +53,7 @@ export const getSettings = async () => {
 				},
 				{
 					project_svg_icon: [
+						"id",
 						"filename_disk",
 						"type",
 						"width",
@@ -61,6 +63,7 @@ export const getSettings = async () => {
 				},
 				{
 					project_apple_icon: [
+						"id",
 						"filename_disk",
 						"type",
 						"width",
@@ -70,6 +73,7 @@ export const getSettings = async () => {
 				},
 				{
 					project_pwa_icon: [
+						"id",
 						"filename_disk",
 						"type",
 						"width",
