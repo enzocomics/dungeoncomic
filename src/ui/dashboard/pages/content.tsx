@@ -12,6 +12,7 @@ import { ComicButton } from "@/components/input/button"
 import { PageTitleH1 } from "@/components/page"
 import { getFieldDescriptions, ListFieldsField, SettingsSection } from "@/ui/dashboard/functions/list-fields"
 import DashboardForm from "@/ui/dashboard/components/client/form"
+import { getUsers } from "@/lib/directus/get-users"
 
 /**----------------------------------- */
 export default async function ContentPageUI() {
@@ -65,13 +66,14 @@ const getDetailFields = async () => {
 		// Details
 		homepage_content: {
 			title: "Homepage",
-			description: "",
+			description: "**Not visible on** <brThe content of your homepage.",
 			width: "full",
 			type: "textarea",
 			value: String(settings.homepage_content) || "",
 			validate: true,
 			optional: true,
-			maxLength: 10000
+			maxLength: 10000,
+			initialRows: 10
 		},
 		// TODO: need date picker
 		date_established: {
@@ -84,7 +86,6 @@ const getDetailFields = async () => {
 			optional: true,
 			maxLength: 10
 		},
-		// TODO: need date picker
 		copyright_message: {
 			title: "Copyright Message",
 			description: `Appears in the site footer along in this format: <br />\`© {year of your established date} {your copyright message}\``,
@@ -98,6 +99,47 @@ const getDetailFields = async () => {
 	} satisfies Record<string, ListFieldsField>
 }
 
+const getMetadataFields = async () => {
+	const settings = await getSettings()
+	const users = await getUsers()
+
+	return {
+		// Details
+		project_description: {
+			title: "Website Description",
+			description: "The description that appears when you share this site on social media.<br /><br />",
+			type: "textarea",
+			value: settings.project_description || "",
+			validate: true,
+			optional: true,
+			maxLength: 200,
+			initialRows: 6
+
+		},
+		project_thumbnail: {
+			title: "Website Thumbnail",
+			description: "The image that appears when you share this site on social media.<br /><br />" +
+				"**Image Recommendations**:\n" +
+				"- 1200x630px (1.91:1 aspect ratio) \n" +
+				"- JPEG | PNG | GIF | WEBP\n" +
+				"- 1MB max",
+			type: "image",
+			// width: "full",
+			object: settings.project_thumbnail as ImageCollection,
+			optional: true,
+		},
+		project_authors: {
+			title: "Website Authors",
+			description: "",
+			type: "select",
+			ui: "combobox",
+			options: [],
+			optional: true,
+			value: ""
+		},
+	} satisfies Record<string, ListFieldsField>
+}
+
 
 
 const getSections = async () => {
@@ -106,6 +148,11 @@ const getSections = async () => {
 			legend: "",
 			description: null,
 			fields: await getDetailFields()
+		},
+		metadata: {
+			legend: "Metadata",
+			description: null,
+			fields: await getMetadataFields()
 		},
 	} satisfies SettingsSection
 }
