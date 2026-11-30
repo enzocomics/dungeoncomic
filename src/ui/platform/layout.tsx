@@ -10,15 +10,15 @@ import { getComic } from "@/lib/directus/get-comics"
 // UI
 import AuthModal from "@/ui/platform/components/auth-modal"
 import { getSettings } from "@/lib/directus/get-settings"
-import ComicContextProvider from "@/ui/comic/context"
+
 
 import { PlatformMainWrapper, PlatformBackdrop, PlatformMain } from "@/ui/platform/components/main"
 import clsx from "clsx"
 import { directusURL } from "@/data/env"
 import React, { ComponentPropsWithoutRef, Suspense } from "react"
-import ClientPlatformNav from "@/ui/platform/components/nav"
-import { ComicPageHeader } from "../comic/pages/single"
+
 import PlatformFooter from "@/ui/platform/components/footer"
+import MainNav from "@/ui/platform/components/nav/main"
 
 
 export default async function PlatformRootLayout({
@@ -49,9 +49,9 @@ export default async function PlatformRootLayout({
 					backgroundImage: `url(${directusURL}/assets/${banner?.filename_disk})`,
 				}} />
 			}
-			<ClientPlatformNav session={session} settings={settings} menu={isSingleSingle ? false : true}>
+			<MainNav>
 				{header}
-			</ClientPlatformNav>
+			</MainNav>
 			<PlatformMain>
 				{children}
 			</PlatformMain>

@@ -18,15 +18,15 @@ import { sanitize } from "@/lib/sanitize"
 import { getUserVarsCookie } from "./actions/variables"
 import { replaceComicVariables } from "./functions/parse-content"
 // UI
-import ClientPlatformNav from "@/ui/platform/components/nav"
 import { PlatformBackdrop, PlatformMain } from "@/ui/platform/components/main"
 import PlatformFooter from "@/ui/platform/components/footer"
 import ComicContextProvider from "@/ui/comic/context"
 
 import AuthModal from "@/ui/platform/components/auth-modal"
 import { PlatformMainWrapper } from "@/ui/platform/components/main"
-import { ComicPageHeader } from "./pages/single"
-import ComicLandingPageUI from "./pages/landing-page"
+import { ComicPageHeader } from "@/ui/comic/pages/single"
+import ComicLandingPageUI from "@/ui/comic/pages/landing-page"
+import MainNav from "@/ui/platform/components/nav/main"
 
 export async function ComicRootLayout({
 	children,
@@ -56,15 +56,11 @@ export async function ComicRootLayout({
 		<AuthModal public_registration={public_registration} />
 		{/* <ComicContextProvider key={comic.slug} getComic={comic} getSession={session} getSettings={settings}> */}
 		<ComicMainWrapper comic={comic} settings={settings}>
-			<ClientPlatformNav comic={comic} session={session} settings={settings}
-				menu={true
-					// isRoutingModeSingleSingle ? false : true
-				}
-			>
+			<MainNav>
 				<ComicPageHeader comic={comic}>
 					{header}
 				</ComicPageHeader>
-			</ClientPlatformNav>
+			</MainNav>
 			<PlatformMain>
 				{children}
 			</PlatformMain>
