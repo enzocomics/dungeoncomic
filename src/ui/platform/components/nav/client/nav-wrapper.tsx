@@ -1,26 +1,13 @@
 "use client"
 /**----------------------------------- */
 // LIBRARIES
-import Link from "next/link"
-import { CloseButton, Popover, PopoverButton, PopoverPanel } from "@headlessui/react"
-import { useTheme } from "@teispace/next-themes"
 // FUNCTIONS
 import clsx from "clsx"
 // STYLES
-import Icon, { icons } from "@/styles/icons"
-import Seal from "@/styles/seal"
 // DATA
-import { directusURL } from "@/data/env"
-import { verifySession } from "@/data/session"
 import { usePathname, useRouter } from "next/navigation"
-import Image from "next/image"
-import { AuthModalSchema, useGlobalContext } from "@/ui/platform/context"
 import { Component, ComponentPropsWithoutRef, SetStateAction } from "react"
-import { AuthLink } from "@/components/auth"
 import type { getComic } from "@/lib/directus/get-comics"
-import { useTranslations } from "next-intl"
-import { LogoutButton } from "@/components/auth-client"
-import StatusMessage from "@/components/status-message"
 import type { getSettings } from "@/lib/directus/get-settings"
 
 
