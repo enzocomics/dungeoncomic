@@ -57,8 +57,8 @@ export default function NavMenu({
 			// "items-center",
 			"overflow-x-clip",
 			"md:overflow-x-visible",
-			"grid-cols-[72px_minmax(0,1fr)_72px]",
-			"md:grid-cols-[128px_minmax(0,1fr)_128px]",
+			"grid-cols-[80px_minmax(0,1fr)_80px]",
+			"md:grid-cols-[160px_minmax(0,1fr)_160px]",
 
 			// Logo
 			comic?.logo && "h-20",
