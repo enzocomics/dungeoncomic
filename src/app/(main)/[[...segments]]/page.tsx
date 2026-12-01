@@ -141,11 +141,7 @@ export async function MainPageContent({
 					session.permissions?.comics?.update?.access === "full"
 				))
 					return <>
-						COMIC DASHBOARD LANDING
-						{/* <EditComicTypeUI
-							action="update"
-							comicID={comic.id}
-						/> */}
+						Pages
 					</>
 				else
 					notFound()
@@ -158,6 +154,27 @@ export async function MainPageContent({
 
 		/**----------------------------------- */
 		case "comic-dashboard-page": {
+			const comic = await getComic({ slug: route.comicSlug })
+			switch (route.pageAction) {
+				case "settings": {
+					return <>
+						<EditComicTypeUI
+							action="update"
+							comicID={comic.id}
+							formType="settings"
+						/>
+					</>
+				}
+				case "theme": {
+					return <>
+						<EditComicTypeUI
+							action="update"
+							comicID={comic.id}
+							formType="theme"
+						/>
+					</>
+				}
+			}
 			return <>
 				{route.pageSlug} : {route.pageAction}
 			</>
