@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server"
 // COMPONENTS
 import DashboardHomePageUI from "@/ui/dashboard/pages/home"
 import { Suspense } from "react"
-import ProfilePageUI from "@/ui/dashboard/pages/profile"
+import ProfilePageUI from "@/ui/settings/pages/profile"
 import { connection } from "next/server"
 import SettingsPage from "../page"
 export const instant = false
