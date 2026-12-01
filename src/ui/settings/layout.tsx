@@ -1,42 +1,35 @@
-import { PropsWithChildren } from "react"
+
 import { verifySession } from "@/data/session"
-import { redirect } from "next/navigation"
-import { getSettings } from "@/lib/directus/get-settings"
 import { DashboardNav, DashboardSection } from "@/ui/dashboard/components/nav"
 import { ClientDashboardNavTab } from "@/ui/dashboard/components/client/nav-tab"
 import clsx from "clsx"
+import { accountMenuNavigation } from "../platform/components/data/account-menu-links"
+import Icon from "@/styles/icons"
 
 export default async function SettingsRootLayoutUI({
 	children
 }: {
 	children: React.ReactNode
 }) {
-	const settings = await getSettings()
 	const session = await verifySession()
-	const userCanUpdateSettings = session?.permissions?.settings?.update?.access === "full"
 	return <>
 		<DashboardNav>
-			<ClientDashboardNavTab icon="user" href="/settings/profile">
-				Profile
-			</ClientDashboardNavTab>
-			<ClientDashboardNavTab icon="gear" href="/settings/account">
-				Account
-			</ClientDashboardNavTab>
-			{userCanUpdateSettings &&
-				<>
-					<ClientDashboardNavTab className={clsx(
-						"ml-auto"
-					)} postTypeSlug={settings.comic_type_name_slug} href="/settings/content" icon="fileLines">Site Content</ClientDashboardNavTab>
-					<ClientDashboardNavTab postTypeSlug={settings.comic_type_name_slug} href="/settings/theme" icon="paintbrush">Theme</ClientDashboardNavTab>
-					<ClientDashboardNavTab postTypeSlug={settings.comic_type_name_slug} href="/settings/site" icon="gear">Site
-						Settings</ClientDashboardNavTab>
-				</>
+			{session && accountMenuNavigation(session)?.map((item, index) => {
+				if (item && item.href)
+					return <ClientDashboardNavTab key={index} href={item.href} className={clsx(
+						item.name == "Content" && "ml-auto",
+					)}>
+						{item.icon &&
+							<Icon name={item.icon} className={clsx(
+								"size-4",
+								"mr-2",
+								"text-current/50",
+							)} />
+						}
+						{item.name}
+					</ClientDashboardNavTab>
 			}
-			{/* <ClientDashboardNavTab postTypeSlug={settings.comic_type_name_slug} href="/dashboard" icon="gaugeHigh">Dashboard</ClientDashboardNavTab>
-			<ClientDashboardNavTab className={clsx(
-				"ml-auto"
-			)} postTypeSlug={settings.comic_type_name_slug} href="/dashboard/profile" icon="skull">Profile</ClientDashboardNavTab>
-			<ClientDashboardNavTab postTypeSlug={settings.comic_type_name_slug} href="/dashboard/account" icon="user">Account</ClientDashboardNavTab> */}
+			)}
 		</DashboardNav >
 		<DashboardSection>
 			{children}
