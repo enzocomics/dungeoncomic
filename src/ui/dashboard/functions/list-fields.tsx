@@ -24,6 +24,7 @@ export type SettingsSection = Record<string, {
 	description: string | null,
 	fields: Record<string, ListFieldsField>
 	type?: string
+	hidden?: boolean
 }>
 
 type FieldBase = {
