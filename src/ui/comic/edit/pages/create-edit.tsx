@@ -76,28 +76,52 @@ export default async function EditComicTypeUI({
 			"items-center",
 		)}>
 
-			<Icon name={headerIcon} className={clsx(
-				"size-5",
-				"mr-2",
-				"text-base-content/50",
-				"inline",
-
-			)} />
-
 
 			{action == "create" &&
-				<span>Create New {comicType}</span>
+				<>
+					<Icon name={headerIcon} className={clsx(
+						"size-5",
+						"mr-2",
+						"text-base-content/50",
+						"inline",
+					)} />
+					<span>Create New {comicType}</span>
+				</>
+
 			}
 			{action == "update" &&
-				<span>{comicType}:&nbsp;
-					{formType == "theme" &&
-						<>Look & Feel</>
-					}
-					{formType == "settings" &&
-						<>Settings</>
-					}
-					{/* <span>Edit: {comic?.title}</span> */}
-				</span>
+				<div className={clsx(
+					"flex",
+					"flex-col",
+				)}>
+					<span className={clsx(
+						"text-sm",
+						"font-normal",
+						"italic",
+						"mt-1",
+						"ml-7",
+					)}>
+						{comic?.title}
+					</span>
+					<span className={clsx(
+						"flex",
+						"items-center"
+					)}>
+						<Icon name={headerIcon} className={clsx(
+							"size-5",
+							"mr-2",
+							"text-base-content/50",
+							"inline",
+						)} />
+						{formType == "theme" &&
+							<>Look & Feel</>
+						}
+						{formType == "settings" &&
+							<>Settings</>
+						}
+						{/* <span>Edit: {comic?.title}</span> */}
+					</span>
+				</div>
 			}
 
 
