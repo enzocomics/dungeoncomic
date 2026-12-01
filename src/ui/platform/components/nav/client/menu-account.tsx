@@ -22,9 +22,25 @@ import { useTranslations } from "next-intl"
 import { LogoutButton } from "@/components/auth-client"
 import StatusMessage from "@/components/status-message"
 import { getSettings } from "@/lib/directus/get-settings"
+import { ComicButton } from "@/components/input/button"
+import UserAvatar from "@/components/user-avatar"
 // import { ComicNavCloseButton } from "./close-button"
 // import MainMenu from "./nav/client/menu-main"
 // import NavMenu from "./nav/client/nav-wrapper"
+
+
+type AccountMenuNavItems = (
+	false
+	| {
+		icon?: keyof typeof icons
+		name?: string
+		type?: "spacer" | "category"
+		href?: string
+		modal?: string
+	}
+)[] | [] | null | undefined
+
+
 export default function AccountMenu({
 	session,
 	menu = false,
@@ -53,41 +69,12 @@ export default function AccountMenu({
 	const isMultiUserMultiComicSite = !!(routingMode == "multiple-multiple")
 	const userCanUpdateSettings = session?.permissions?.settings?.update?.access === "full"
 
-	type AccountMenuNavItems = (
-		false
-		| {
-			icon?: keyof typeof icons
-			name?: string
-			type?: "spacer" | "category"
-			href?: string
-			modal?: string
-		}
-	)[] | [] | null | undefined
-
-
-	const accountMenuNavigation: AccountMenuNavItems = session && [
-		{ name: "View Profile", icon: "user", href: `/${settings.user_type_name_slug}/${session.username}` },
-		{ type: "spacer", },
-		{ name: "Edit Profile", icon: "userPen", href: "/settings/profile" },
-		{ name: "Account Settings", icon: "userGear", href: "/settings/account" },
-		{ type: "spacer", },
-
-		userCanUpdateSettings && { name: "Site Administration", type: "category", },
-		userCanUpdateSettings && { name: "Content", icon: "fileLines", href: "/settings/content" },
-		userCanUpdateSettings && { name: "Theme", icon: "paintbrush", href: "/settings/theme" },
-		userCanUpdateSettings && { name: "Settings", icon: "gear", href: "/settings/site" },
-		userCanUpdateSettings && { type: "spacer", href: "" },
-	]
-
 	const accountMenuAuthNav: AccountMenuNavItems = !session ? [
 		{ name: "Login", icon: "rightToBracket", href: "/login", modal: "login" },
 		{ name: "Sign up", icon: "userPlus", href: "/register", modal: "register" },
 	] : []
 
-
-
 	return <>
-
 		{/* ACCOUNT MENU POPOVER */}
 		<Popover>
 			<PopoverButton className={clsx(
@@ -238,6 +225,7 @@ export default function AccountMenu({
 						]
 					],
 					// Size & Spacing
+					"min-w-60",
 					"max-w-lg",
 					"rounded-sm",
 					"drop-shadow-2xl",
@@ -276,7 +264,73 @@ export default function AccountMenu({
 								"font-platform-labels",
 							)
 						}>
-							{accountMenuNavigation?.map((item, index) => {
+
+							{session &&
+								<>
+									<CloseButton
+										as={Link}
+										href={`/${settings.user_type_name_slug}/${session.username}`}
+										className={clsx(
+											"flex",
+											"items-center",
+											"mb-1",
+											"py-2",
+											"px-3",
+											"gap-2",
+											"hover:bg-platform-accent-500",
+											"hover:text-white",
+										)}>
+										<UserAvatar session={session} className={clsx(
+											"size-8",
+										)} />
+										<div>
+
+											{session.name &&
+												<span className={clsx(
+													"block",
+													"text-sm",
+
+													"font-bold"
+												)}>{session.name}</span>
+											}
+											<span className={clsx(
+												"block",
+												"text-sm",
+
+												"text-current/50",
+											)}>@{session.username}</span>
+										</div>
+									</CloseButton>
+
+									<div className={clsx(
+										"px-1.5",
+									)}>
+										{/* Dashboard Button */}
+										<CloseButton as={Link} href="/dashboard" className={clsx(
+											"flex",
+											"items-center",
+											// "justify-center",
+											"px-3.5",
+											"py-2",
+											"rounded",
+											"text-white",
+											"bg-platform-accent-500",
+											"font-platform-labels",
+											"text-sm",
+											"font-bold",
+										)}>
+											<Icon name="gaugeHigh" className={clsx(
+												"size-4",
+												"mr-2",
+											)} />
+											<span>Dashboard</span>
+										</CloseButton>
+
+
+									</div>
+								</>
+							}
+							{session && accountMenuNavigation(session)?.map((item, index) => {
 								if (item && item.type == "spacer")
 									return <div key={index} className={clsx(
 										"border-t",
@@ -559,7 +613,27 @@ export default function AccountMenu({
 						</section>
 					</div>
 				)}
-			</PopoverPanel>
-		</Popover>
+			</PopoverPanel >
+		</Popover >
 	</>
+}
+
+export const accountMenuNavigation = (
+	session: Awaited<ReturnType<typeof verifySession>>
+): AccountMenuNavItems => {
+	const userCanUpdateSettings = session?.permissions?.settings?.update?.access === "full"
+	return session && [
+		// { name: "View Profile", icon: "user", href: `/${settings.user_type_name_slug}/${session.username}` },
+		{ type: "spacer", },
+		{ name: "User Settings", type: "category", },
+		{ name: "Edit Profile", icon: "userPen", href: "/settings/profile" },
+		{ name: "Account Settings", icon: "userGear", href: "/settings/account" },
+		{ type: "spacer", },
+
+		userCanUpdateSettings && { name: "Site Administration", type: "category", },
+		userCanUpdateSettings && { name: "Content", icon: "fileLines", href: "/settings/content" },
+		userCanUpdateSettings && { name: "Theme", icon: "paintbrush", href: "/settings/theme" },
+		userCanUpdateSettings && { name: "Settings", icon: "gear", href: "/settings/site" },
+		userCanUpdateSettings && { type: "spacer", href: "" },
+	] satisfies AccountMenuNavItems
 }
