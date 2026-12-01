@@ -18,14 +18,15 @@ function isComicNamedPage(value: unknown) {
 	return value === "archive" || value === "edit"
 }
 
-type ComicDashboardPage = "options" | "theme" | "content" | "settings"
+type ComicDashboardPage = "options" | "theme" | "content" | "settings" | "pages"
 
 function isComicDashboardPage(value: unknown) {
 	return (
 		value === "options" ||
 		value === "theme" ||
 		value === "content" ||
-		value === "settings"
+		value === "settings" ||
+		value === "pages"
 	)
 }
 
