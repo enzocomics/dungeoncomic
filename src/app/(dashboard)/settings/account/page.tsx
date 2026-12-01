@@ -1,5 +1,5 @@
 import { verifySession } from "@/data/session"
-import AccountPageUI from "@/ui/dashboard/pages/account"
+import AccountPageUI from "@/ui/settings/pages/account"
 import { connection } from "next/server"
 
 export const instant = false

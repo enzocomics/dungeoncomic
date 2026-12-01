@@ -1,6 +1,6 @@
 import { verifySession } from "@/data/session"
 import { getSettings } from "@/lib/directus/get-settings"
-import SettingsPageUI from "@/ui/dashboard/pages/settings"
+import SettingsPageUI from "@/ui/settings/pages/settings"
 import { notFound } from "next/navigation"
 import { connection } from "next/server"
 
