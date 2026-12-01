@@ -53,20 +53,35 @@ export default function AccountMenu({
 	const isMultiUserMultiComicSite = !!(routingMode == "multiple-multiple")
 	const userCanUpdateSettings = session?.permissions?.settings?.update?.access === "full"
 
+	type AccountMenuNavItems = (
+		false
+		| {
+			icon?: keyof typeof icons
+			name?: string
+			type?: "spacer" | "category"
+			href?: string
+			modal?: string
+		}
+	)[] | [] | null | undefined
 
-	const accountMenuNavigation = session && [
-		{ name: "View Profile", href: `/${settings.user_type_name_slug}/${session.username}` },
-		{ name: "spacer", href: "", modal: null },
-		// { name: "Dashboard", href: `/dashboard`, modal: null },
-		{ name: "Edit Profile", href: "/dashboard/profile", modal: null },
-		{ name: "Account Settings", href: "/dashboard/account", modal: null },
-		// userCanUpdateSettings && { name: "Theme", href: "/dashboard/theme", modal: null },
-		// userCanUpdateSettings && { name: "Settings", href: "/dashboard/settings", modal: null },
+
+	const accountMenuNavigation: AccountMenuNavItems = session && [
+		{ name: "View Profile", icon: "user", href: `/${settings.user_type_name_slug}/${session.username}` },
+		{ type: "spacer", },
+		{ name: "Edit Profile", icon: "userPen", href: "/settings/profile" },
+		{ name: "Account Settings", icon: "userGear", href: "/settings/account" },
+		{ type: "spacer", },
+
+		userCanUpdateSettings && { name: "Site Administration", type: "category", },
+		userCanUpdateSettings && { name: "Content", icon: "fileLines", href: "/settings/content" },
+		userCanUpdateSettings && { name: "Theme", icon: "paintbrush", href: "/settings/theme" },
+		userCanUpdateSettings && { name: "Settings", icon: "gear", href: "/settings/site" },
+		userCanUpdateSettings && { type: "spacer", href: "" },
 	]
 
-	const accountMenuAuthNav = !session ? [
-		{ name: "Login", href: "/login", modal: "login" },
-		{ name: "Sign up", href: "/register", modal: "register" },
+	const accountMenuAuthNav: AccountMenuNavItems = !session ? [
+		{ name: "Login", icon: "rightToBracket", href: "/login", modal: "login" },
+		{ name: "Sign up", icon: "userPlus", href: "/register", modal: "register" },
 	] : []
 
 
@@ -257,26 +272,76 @@ export default function AccountMenu({
 					}>
 						<section className={
 							clsx(
-								"py-1",
+								"py-2",
 								"font-platform-labels",
 							)
 						}>
 							{accountMenuNavigation?.map((item, index) => {
-								if (item && item.name == "spacer")
+								if (item && item.type == "spacer")
 									return <div key={index} className={clsx(
 										"border-t",
-										"my-1",
-										"border-dashed",
+										"my-2",
+										// "border-dashed",
+										"mx-0",
 										"border-neutral-500/20"
 									)} />
-								else
+								else if (item && item.type == "category")
+									return <div key={index} className={clsx(
+										"pt-2",
+										"pb-1",
+										"px-5",
+										"font-bold",
+										"text-current/30",
+										"text-xs"
+									)}>
+										{item.name}
+									</div>
+								else if (item && item.href)
 									return <CloseButton
 										as={Link}
 										key={index}
 										href={item.href}
 										className={
 											clsx(
-												"block",
+												"flex",
+												"items-center",
+												"px-5",
+												"py-1.5",
+												"text-sm",
+												"hover:bg-platform-accent-500",
+												"dark:hover:bg-platform-accent-700",
+												"hover:text-white",
+												"hover:duration-0",
+												// Transition
+												"transition-all",
+												"ease-in-out",
+												"duration-300",
+											)
+										}
+									>
+										{item.icon &&
+											<Icon name={item.icon} className={clsx(
+												"size-4",
+												"mr-2",
+												"text-current/30"
+											)} />
+										}
+										<span>
+											{item.name}
+										</span>
+									</CloseButton>
+							})}
+							{accountMenuAuthNav?.map((item, index) => {
+								if (item)
+									return <AuthLink
+										isModal={true}
+										modal={item.modal as AuthModalSchema}
+										key={index}
+										// href={item.href}
+										className={
+											clsx(
+												"flex",
+												"items-center",
 												"px-4",
 												"py-2",
 												"text-sm",
@@ -290,43 +355,27 @@ export default function AccountMenu({
 												"duration-300",
 											)
 										}
+										// Because <AuthLink> has a preventDefault on it
+										onClick={() => close()}
 									>
-										{item.name}
-									</CloseButton>
+										{item.icon &&
+											<Icon name={item.icon} className={clsx(
+												"size-4",
+												"mr-2",
+												"text-current/30"
+											)} />
+										}
+										<span>
+											{item.name}
+										</span>
+									</AuthLink>
 							})}
-							{accountMenuAuthNav?.map((item, index) => (
-								<AuthLink
-									isModal={true}
-									modal={item.modal as AuthModalSchema}
-									key={index}
-									// href={item.href}
-									className={
-										clsx(
-											"block",
-											"px-4",
-											"py-2",
-											"text-sm",
-											"hover:bg-platform-accent-500",
-											"dark:hover:bg-platform-accent-700",
-											"hover:text-white",
-											"hover:duration-0",
-											// Transition
-											"transition-all",
-											"ease-in-out",
-											"duration-300",
-										)
-									}
-									// Because <AuthLink> has a preventDefault on it
-									onClick={() => close()}
-								>
-									{item.name}
-								</AuthLink>
-							))}
 							{session &&
 								// Use a regular anchor tag instead of <Link> because we want to force a refresh
 								<CloseButton as={LogoutButton} className={
 									clsx(
-										"block",
+										"flex",
+										"items-center",
 										"w-full",
 										"text-left",
 										"cursor-pointer",
@@ -343,7 +392,14 @@ export default function AccountMenu({
 										"duration-300",
 									)}
 								>
-									{t("auth.logout")}
+									<Icon name="rightFromBracket" className={clsx(
+										"size-4",
+										"mr-2",
+										"text-current/30"
+									)} />
+									<span>
+										{t("auth.logout")}
+									</span>
 								</CloseButton>
 							}
 						</section>
