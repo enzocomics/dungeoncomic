@@ -62,7 +62,7 @@ export const ClientDashboardNavTab = ({
 	icon?: keyof typeof icons
 	iconRight?: boolean
 	href?: string
-	postTypeSlug: string
+	postTypeSlug?: string
 } & ComponentPropsWithoutRef<typeof Link>) => {
 
 	const pathname = usePathname()
@@ -70,6 +70,7 @@ export const ClientDashboardNavTab = ({
 	const isCurrent = (
 		pathname == props?.href || // if the pathname is equal to the href
 		(
+			postTypeSlug &&
 			pathname.startsWith(`/dashboard/${postTypeSlug}`) &&
 			!props?.href.startsWith("/dashboard/profile") &&
 			!props?.href.startsWith("/dashboard/account") &&
