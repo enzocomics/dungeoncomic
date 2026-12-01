@@ -29,21 +29,6 @@ export default async function ContentPageUI() {
 				"grow"
 			)}>
 				Site Content</span>
-			{settings.routing_mode === "multiple-multiple" &&
-				<ComicButton as="link"
-					href={`/${settings.user_type_name_slug}/${session?.username}`}
-					className={clsx(
-						"w-auto!",
-						"text-sm!",
-						"h-10",
-					)}>
-					<Icon name="user" className={clsx(
-						"size-4",
-						"mr-2"
-					)} />
-					View Public Profile
-				</ComicButton>
-			}
 		</PageTitleH1>
 		<DashboardForm
 			collection={{
