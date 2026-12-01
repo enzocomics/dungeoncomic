@@ -24,21 +24,10 @@ import StatusMessage from "@/components/status-message"
 import { getSettings } from "@/lib/directus/get-settings"
 import { ComicButton } from "@/components/input/button"
 import UserAvatar from "@/components/user-avatar"
+import { accountMenuAuthNav, accountMenuNavigation, type AccountMenuNavItems } from "@/ui/platform/components/data/account-menu-links"
 // import { ComicNavCloseButton } from "./close-button"
 // import MainMenu from "./nav/client/menu-main"
 // import NavMenu from "./nav/client/nav-wrapper"
-
-
-type AccountMenuNavItems = (
-	false
-	| {
-		icon?: keyof typeof icons
-		name?: string
-		type?: "spacer" | "category"
-		href?: string
-		modal?: string
-	}
-)[] | [] | null | undefined
 
 
 export default function AccountMenu({
@@ -69,10 +58,6 @@ export default function AccountMenu({
 	const isMultiUserMultiComicSite = !!(routingMode == "multiple-multiple")
 	const userCanUpdateSettings = session?.permissions?.settings?.update?.access === "full"
 
-	const accountMenuAuthNav: AccountMenuNavItems = !session ? [
-		{ name: "Login", icon: "rightToBracket", href: "/login", modal: "login" },
-		{ name: "Sign up", icon: "userPlus", href: "/register", modal: "register" },
-	] : []
 
 	return <>
 		{/* ACCOUNT MENU POPOVER */}
@@ -122,46 +107,9 @@ export default function AccountMenu({
 						"size-7",
 					)
 				}>
-					{session && session.avatar &&
-						<Image
-							src={`${directusURL}/assets/${session.avatar.filename_disk}`}
-							alt={session.avatar.description || ""}
-							width={session.avatar.width || "64"}
-							height={session.avatar.height || "64"}
-							className={
-								clsx(
-									"size-7",
-									"rounded-sm",
-									// Transition
-									"transition-all",
-									"ease-in-out",
-									"duration-300",
-									// Diff
-									"opacity-100",
-									"bg-platform-accent-700",
-									"group-data-open:opacity-0",
-								)
-							}
-						/>
-					}
-					{(!session || (session && !session.avatar)) &&
-						<Icon name="skull" className={clsx(
-							"size-7",
-							"p-1",
-							"rounded-sm",
-							// Transition
-							"transition-all",
-							"ease-in-out",
-							"duration-300",
-							"group-hover:duration-0",
-							// Diff
-							"opacity-100",
-							"text-white",
-							"bg-platform-accent-700",
-							"group-data-open:opacity-0",
-							"group-data-open:rotate-45",
-						)} />
-					}
+					<UserAvatar session={session} className={clsx(
+						"rounded-xs!"
+					)} />
 					<Icon name="xmark" className={clsx(
 						"text-white",
 						"size-7",
@@ -267,44 +215,57 @@ export default function AccountMenu({
 
 							{session &&
 								<>
-									<CloseButton
-										as={Link}
-										href={`/${settings.user_type_name_slug}/${session.username}`}
-										className={clsx(
-											"flex",
-											"items-center",
-											"mb-1",
-											"py-2",
-											"px-3",
-											"gap-2",
-											"hover:bg-platform-accent-500",
-											"hover:text-white",
-										)}>
-										<UserAvatar session={session} className={clsx(
-											"size-8",
-										)} />
-										<div>
-
-											{session.name &&
-												<span className={clsx(
-													"block",
-													"text-sm",
-
-													"font-bold"
-												)}>{session.name}</span>
-											}
-											<span className={clsx(
-												"block",
-												"text-sm",
-
-												"text-current/50",
-											)}>@{session.username}</span>
-										</div>
-									</CloseButton>
 
 									<div className={clsx(
 										"px-1.5",
 									)}>
+
+										<CloseButton
+											as={Link}
+											href={`/${settings.user_type_name_slug}/${session.username}`}
+											className={clsx(
+												"flex",
+												"items-center",
+												"mb-1",
+												"py-2",
+												"px-3",
+												"gap-2",
+												"rounded",
+												"hover:bg-platform-accent-500",
+												"hover:text-white",
+												// Transition
+												"hover:transition-none",
+												"transition-all",
+												"ease-in-out",
+												"duration-300",
+												"focus:transition-none",
+												"focus:outline-4",
+												"focus:-outline-offset-2",
+												"focus:outline-platform-accent-500",
+											)}>
+											<UserAvatar session={session} className={clsx(
+												"size-8",
+											)} />
+											<div>
+
+												{session.name &&
+													<span className={clsx(
+														"block",
+														"text-sm",
+
+														"font-bold"
+													)}>{session.name}</span>
+												}
+												<span className={clsx(
+													"block",
+													"text-sm",
+
+													"text-current/50",
+												)}>@{session.username}</span>
+											</div>
+										</CloseButton>
+
+
 										{/* Dashboard Button */}
 										<CloseButton as={Link} href="/dashboard" className={clsx(
 											"flex",
@@ -318,6 +279,20 @@ export default function AccountMenu({
 											"font-platform-labels",
 											"text-sm",
 											"font-bold",
+											// States
+											"hover:duration-0",
+											"hover:bg-platform-accent-700",
+											"active:translate-px",
+											"active:bg-platform-accent-900",
+											// Transition
+											"transition-all",
+											"ease-in-out",
+											"duration-300",
+											// Outline
+											"outline-transparent",
+											"focus:outline-4",
+											"focus:outline-offset-2",
+											"focus:outline-platform-accent-500",
 										)}>
 											<Icon name="gaugeHigh" className={clsx(
 												"size-4",
@@ -370,6 +345,10 @@ export default function AccountMenu({
 												"transition-all",
 												"ease-in-out",
 												"duration-300",
+												"focus:transition-none",
+												"focus:outline-4",
+												"focus:-outline-offset-4",
+												"focus:outline-platform-accent-500",
 											)
 										}
 									>
@@ -385,7 +364,7 @@ export default function AccountMenu({
 										</span>
 									</CloseButton>
 							})}
-							{accountMenuAuthNav?.map((item, index) => {
+							{!session && accountMenuAuthNav.map((item, index) => {
 								if (item)
 									return <AuthLink
 										isModal={true}
@@ -407,13 +386,17 @@ export default function AccountMenu({
 												"transition-all",
 												"ease-in-out",
 												"duration-300",
+												"focus:transition-none",
+												"focus:outline-4",
+												"focus:-outline-offset-4",
+												"focus:outline-platform-accent-500",
 											)
 										}
 										// Because <AuthLink> has a preventDefault on it
 										onClick={() => close()}
 									>
 										{item.icon &&
-											<Icon name={item.icon} className={clsx(
+											<Icon name={item.icon as keyof typeof icons} className={clsx(
 												"size-4",
 												"mr-2",
 												"text-current/30"
@@ -444,6 +427,10 @@ export default function AccountMenu({
 										"transition-all",
 										"ease-in-out",
 										"duration-300",
+										"focus:transition-none",
+										"focus:outline-4",
+										"focus:-outline-offset-4",
+										"focus:outline-platform-accent-500",
 									)}
 								>
 									<Icon name="rightFromBracket" className={clsx(
@@ -616,24 +603,4 @@ export default function AccountMenu({
 			</PopoverPanel >
 		</Popover >
 	</>
-}
-
-export const accountMenuNavigation = (
-	session: Awaited<ReturnType<typeof verifySession>>
-): AccountMenuNavItems => {
-	const userCanUpdateSettings = session?.permissions?.settings?.update?.access === "full"
-	return session && [
-		// { name: "View Profile", icon: "user", href: `/${settings.user_type_name_slug}/${session.username}` },
-		{ type: "spacer", },
-		{ name: "User Settings", type: "category", },
-		{ name: "Edit Profile", icon: "userPen", href: "/settings/profile" },
-		{ name: "Account Settings", icon: "userGear", href: "/settings/account" },
-		{ type: "spacer", },
-
-		userCanUpdateSettings && { name: "Site Administration", type: "category", },
-		userCanUpdateSettings && { name: "Content", icon: "fileLines", href: "/settings/content" },
-		userCanUpdateSettings && { name: "Theme", icon: "paintbrush", href: "/settings/theme" },
-		userCanUpdateSettings && { name: "Settings", icon: "gear", href: "/settings/site" },
-		userCanUpdateSettings && { type: "spacer", href: "" },
-	] satisfies AccountMenuNavItems
 }
