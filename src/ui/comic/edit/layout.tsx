@@ -32,20 +32,32 @@ export default async function ComicSettingsLayout({
 				// "sr-only"
 			)}>Dashboard</span></ClientComicSettingsNavTab>
 			<ClientComicSettingsNavTab
-				icon="penToSquare"
+				icon="fileLines"
 				comicPath={comicPath}
 				href={`${comicPath}/edit`}
 			>
-				Edit
-			</ClientComicSettingsNavTab>
-			<ClientComicSettingsNavTab comicPath={comicPath} href={`${comicPath}/pages`}>
 				Pages
 			</ClientComicSettingsNavTab>
-			<ClientComicSettingsNavTab comicPath={comicPath} href={`${comicPath}/options`}>
-				Options
-			</ClientComicSettingsNavTab>
-			<ClientComicSettingsNavTab comicPath={comicPath} href={`${comicPath}/content`}>
+			<ClientComicSettingsNavTab
+				comicPath={comicPath}
+				href={`${comicPath}/edit/content`}
+				icon="fileLines"
+			>
 				Content
+			</ClientComicSettingsNavTab>
+			<ClientComicSettingsNavTab
+				comicPath={comicPath}
+				href={`${comicPath}/edit/theme`}
+				icon="paintbrush"
+			>
+				Theme
+			</ClientComicSettingsNavTab>
+			<ClientComicSettingsNavTab
+				icon="gear"
+				comicPath={comicPath}
+				href={`${comicPath}/edit/settings`}
+			>
+				Settings
 			</ClientComicSettingsNavTab>
 		</DashboardNav>
 		<DashboardSection>
