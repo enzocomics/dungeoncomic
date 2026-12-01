@@ -27,6 +27,8 @@ import { getUsers } from "@/lib/directus/get-users"
 import UserSinglePage from "@/ui/platform/pages/users-single"
 import UsersListPage from "@/ui/platform/pages/users-list"
 import EditComicTypeUI from "@/ui/comic/edit/pages/create-edit"
+import EditComicContentUI from "@/ui/comic/edit/pages/content"
+import EditComicListPagesUI from "@/ui/comic/edit/pages/list-pages"
 
 /**----------------------------------- */
 export default async function MainPage({
@@ -140,9 +142,9 @@ export async function MainPageContent({
 					comic.user_created == session.id ||
 					session.permissions?.comics?.update?.access === "full"
 				))
-					return <>
-						Pages
-					</>
+					return <EditComicListPagesUI
+						comicID={comic.id}
+					/>
 				else
 					notFound()
 			} else
@@ -171,6 +173,20 @@ export async function MainPageContent({
 							action="update"
 							comicID={comic.id}
 							formType="theme"
+						/>
+					</>
+				}
+				case "content": {
+					return <>
+						<EditComicContentUI
+							comicID={comic.id}
+						/>
+					</>
+				}
+				case "pages": {
+					return <>
+						<EditComicListPagesUI
+							comicID={comic.id}
 						/>
 					</>
 				}
