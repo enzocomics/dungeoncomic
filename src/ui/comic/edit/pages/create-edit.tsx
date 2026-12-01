@@ -14,6 +14,7 @@ import { getFieldDescriptions, ListFieldsField, SettingsSection } from "@/ui/das
 import DashboardForm, { type CollectionDataAction } from "@/ui/dashboard/components/client/form"
 import { marked } from "marked"
 import { getComic, getComics } from "@/lib/directus/get-comics"
+import { ComicButton } from "@/components/input/button"
 
 export default async function EditComicTypeUI({
 	action,
@@ -35,9 +36,26 @@ export default async function EditComicTypeUI({
 		}
 	}) : [null]
 
+	let comicLink
+	switch (settings.routing_mode) {
+		case "multiple-multiple": {
+			comicLink = `/${settings.comic_type_name_slug}/${comic?.slug}`
+		} break
+
+		case "single-multiple": {
+			comicLink = `/${comic?.slug}`
+		} break
+		default: {
+			comicLink = "/"
+		}
+	}
+
 	return <>
 		<PageTitleH1 className={clsx(
 			"flex",
+			"flex-col",
+			"gap-y-4",
+			"md:flex-row",
 			"items-center",
 		)}>
 
@@ -57,6 +75,27 @@ export default async function EditComicTypeUI({
 				<span>Edit: {comic?.title}</span>
 			}
 
+
+			{action == "update" &&
+				<ComicButton as="link"
+					href={comicLink}
+					className={clsx(
+						"ml-auto",
+						"md:w-auto!",
+						"text-sm!",
+						"h-9",
+					)}>
+					<Icon name="eye" className={clsx(
+						"size-4",
+						"mr-2"
+					)} />
+					<span className={clsx(
+						"whitespace-nowrap"
+					)}>
+						View {comicType}
+					</span>
+				</ComicButton>
+			}
 		</PageTitleH1>
 		<DashboardForm
 			collection={{
