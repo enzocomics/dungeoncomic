@@ -13,7 +13,7 @@ export default function UserAvatar({
 	session,
 	...props
 }: {
-	session: Awaited<ReturnType<typeof verifySession>>
+	session?: Awaited<ReturnType<typeof verifySession>>
 } & UserAvatarProps) {
 	return <>
 		{session && session.avatar &&
