@@ -15,7 +15,7 @@ export const instant = false
  */
 export default async function ProfilePage() {
 	await connection()
-	return <SettingsPage />
+	return <Suspense><ProfilePageUI /></Suspense>
 }
 
 /** ------------------------------------------------ **
