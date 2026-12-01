@@ -55,9 +55,9 @@ export function ClientComicPageHeaderTitle({
 						"flex",
 						"w-full",
 						"min-w-55",
-						"max-w-[calc(100dvw-150px)]",
-						"md:max-w-[calc(100dvw-300px)]",
-						"lg:max-w-200",
+						"max-w-[calc(100dvw-200px)]",
+						"md:max-w-[calc(100dvw-400px)]",
+						"lg:max-w-190",
 						"justify-center",
 						// Spacing
 						"z-45",
