@@ -12,6 +12,9 @@ import { PageTitleH1 } from "@/components/page"
 import { connection } from "next/server"
 import { ComicButton } from "@/components/input/button"
 import Icon from "@/styles/icons"
+
+export const instant = false
+
 /**-----------------------------------
  * Dasboard Page UI
  */
@@ -71,14 +74,14 @@ export default async function DashboardHomePageUI() {
 				comics?.map((c, index) => {
 					let href
 					switch (settings.routing_mode) {
-						case "multiple-multiple": {
-							href = `/${settings.comic_type_name_slug}/${c.slug}/edit`
-						}
-							break
-						case "single-multiple": {
-							href = `/${c.slug}/edit`
-						}
-							break
+						// case "multiple-multiple": {
+						// 	href = `/${settings.comic_type_name_slug}/${c.slug}/edit`
+						// }
+						// 	break
+						// case "single-multiple": {
+						// 	href = `/${c.slug}/edit`
+						// }
+						// 	break
 						default: {
 							href = `/dashboard/${settings.comic_type_name_slug}/${c.id}/`
 						}
