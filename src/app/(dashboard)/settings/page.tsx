@@ -7,14 +7,16 @@ import DashboardHomePageUI from "@/ui/dashboard/pages/home"
 import { Suspense } from "react"
 import ProfilePageUI from "@/ui/dashboard/pages/profile"
 import { connection } from "next/server"
-export const instant = false
+import { redirect } from "next/navigation"
+// export const instant = false
 
 /**-----------------------------------
  * Dasboard PAGE ROUTE
  */
 export default async function SettingsPage() {
-	await connection()
-	return <Suspense><ProfilePageUI /></Suspense>
+	redirect("/settings/profile")
+	// await connection()
+	// return <Suspense><ProfilePageUI /></Suspense>
 }
 
 /** ------------------------------------------------ **
