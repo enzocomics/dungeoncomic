@@ -1,5 +1,5 @@
 import { verifySession } from "@/data/session"
-import ContentPageUI from "@/ui/dashboard/pages/content"
+import ContentPageUI from "@/ui/settings/pages/content"
 
 import { notFound } from "next/navigation"
 import { connection } from "next/server"
