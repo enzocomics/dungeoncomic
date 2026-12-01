@@ -33,6 +33,9 @@ export default async function DashboardHomePageUI() {
 	return <>
 		<PageTitleH1 className={clsx(
 			"flex",
+			"flex-col",
+			"gap-y-4",
+			"md:flex-row",
 			"items-center",
 		)}>
 			<span className={clsx(
@@ -44,9 +47,9 @@ export default async function DashboardHomePageUI() {
 				<ComicButton as="link"
 					href={`/dashboard/${settings.comic_type_name_slug}/create`}
 					className={clsx(
-						"w-auto!",
+						"md:w-auto!",
 						"text-sm!",
-						"h-10",
+						"h-9",
 					)}>
 					<Icon name="plus" className={clsx(
 						"size-4",

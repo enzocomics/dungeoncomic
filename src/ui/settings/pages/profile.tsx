@@ -22,6 +22,9 @@ export default async function ProfilePageUI() {
 	return <>
 		<PageTitleH1 className={clsx(
 			"flex",
+			"flex-col",
+			"gap-y-4",
+			"md:flex-row",
 			"items-center",
 		)}>
 			<span className={clsx(
@@ -32,9 +35,9 @@ export default async function ProfilePageUI() {
 				<ComicButton as="link"
 					href={`/${settings.user_type_name_slug}/${session?.username}`}
 					className={clsx(
-						"w-auto!",
+						"md:w-auto!",
 						"text-sm!",
-						"h-10",
+						"h-9",
 					)}>
 					<Icon name="user" className={clsx(
 						"size-4",
