@@ -7,7 +7,7 @@ import { fonts } from "@/styles/fonts"
 import { getSettings } from "@/lib/directus/get-settings"
 // import { verifySession } from "@/data/session"
 // UI
-import Icon from "@/styles/icons"
+import Icon, { icons } from "@/styles/icons"
 import { colorVariants } from "@/styles/colors"
 import { PageTitleH1 } from "@/components/page"
 import { getFieldDescriptions, ListFieldsField, SettingsSection } from "@/ui/dashboard/functions/list-fields"
@@ -54,6 +54,19 @@ export default async function EditComicTypeUI({
 		}
 	}
 
+	let headerIcon: keyof typeof icons
+	switch (formType) {
+		case "settings": {
+			headerIcon = "gear"
+		} break
+		case "theme": {
+			headerIcon = "paintbrush"
+		} break
+		default: {
+			headerIcon = "penToSquare"
+		}
+	}
+
 	return <>
 		<PageTitleH1 className={clsx(
 			"flex",
@@ -63,7 +76,7 @@ export default async function EditComicTypeUI({
 			"items-center",
 		)}>
 
-			<Icon name={"penToSquare"} className={clsx(
+			<Icon name={headerIcon} className={clsx(
 				"size-5",
 				"mr-2",
 				"text-base-content/50",
@@ -76,7 +89,7 @@ export default async function EditComicTypeUI({
 				<span>Create New {comicType}</span>
 			}
 			{action == "update" &&
-				<span>
+				<span>{comicType}:&nbsp;
 					{formType == "theme" &&
 						<>Look & Feel</>
 					}
