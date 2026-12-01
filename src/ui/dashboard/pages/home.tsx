@@ -74,16 +74,19 @@ export default async function DashboardHomePageUI() {
 				comics?.map((c, index) => {
 					let href
 					switch (settings.routing_mode) {
-						// case "multiple-multiple": {
-						// 	href = `/${settings.comic_type_name_slug}/${c.slug}/edit`
-						// }
-						// 	break
-						// case "single-multiple": {
-						// 	href = `/${c.slug}/edit`
-						// }
-						// 	break
-						default: {
-							href = `/dashboard/${settings.comic_type_name_slug}/${c.id}/`
+						case "multiple-multiple": {
+							href = `/${settings.comic_type_name_slug}/${c.slug}/edit`
+						}
+							break
+						case "single-multiple": {
+							href = `/${c.slug}/edit`
+						}
+							break
+						case "single-single": {
+
+							href = settings.frontpage_comic?.id === c.id
+								? `/edit`
+								: `/dashboard/${settings.comic_type_name_slug}/${c.id}/`
 						}
 					}
 
