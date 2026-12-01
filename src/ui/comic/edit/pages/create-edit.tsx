@@ -16,15 +16,19 @@ import { marked } from "marked"
 import { getComic, getComics } from "@/lib/directus/get-comics"
 import { ComicButton } from "@/components/input/button"
 
+type FormType = "settings" | "theme"
+
 export default async function EditComicTypeUI({
 	action,
-	comicID
+	comicID,
+	formType
 }: {
 	action: CollectionDataAction
 	comicID?: number
+	formType?: FormType
 }) {
 	const settings = await getSettings()
-	const sections = await getSections(comicID)
+	const sections = await getSections(comicID, formType)
 	const fieldDescriptions = await getFieldDescriptions(sections)
 
 	const comicType = settings.comic_type_name
@@ -59,7 +63,7 @@ export default async function EditComicTypeUI({
 			"items-center",
 		)}>
 
-			<Icon name="penToSquare" className={clsx(
+			<Icon name={"penToSquare"} className={clsx(
 				"size-5",
 				"mr-2",
 				"text-base-content/50",
@@ -67,12 +71,20 @@ export default async function EditComicTypeUI({
 
 			)} />
 
-			{/* } */}
+
 			{action == "create" &&
 				<span>Create New {comicType}</span>
 			}
 			{action == "update" &&
-				<span>Edit: {comic?.title}</span>
+				<span>
+					{formType == "theme" &&
+						<>Look & Feel</>
+					}
+					{formType == "settings" &&
+						<>Settings</>
+					}
+					{/* <span>Edit: {comic?.title}</span> */}
+				</span>
 			}
 
 
@@ -302,29 +314,33 @@ export const getComicFontFields = async (comicID?: number) => {
 	} satisfies Record<string, ListFieldsField>
 }
 
-const getSections = async (comicID?: number) => {
+const getSections = async (comicID?: number, formType?: FormType) => {
 	const settings = await getSettings()
 	return {
 		details: {
 			legend: ``,
 			description: null,
-			fields: await getDetailFields(comicID)
+			fields: await getDetailFields(comicID),
+			hidden: formType === "theme"
 		},
 		logoBackdrop: {
 			legend: "Logo & Banner",
 			description: null,
 			fields: await getComicLogoBackdropFields(comicID),
-			type: "logoBackdrop"
+			type: "logoBackdrop",
+			hidden: formType === "settings"
 		},
 		lookFeel: {
 			legend: "Look & Feel",
 			description: null,
-			fields: await getComicLookFeelFields(comicID)
+			fields: await getComicLookFeelFields(comicID),
+			hidden: formType === "settings"
 		},
 		fonts: {
 			legend: "Fonts",
 			description: null,
-			fields: await getComicFontFields(comicID)
+			fields: await getComicFontFields(comicID),
+			hidden: formType === "settings"
 		},
 	} satisfies SettingsSection
 }
