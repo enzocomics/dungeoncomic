@@ -59,14 +59,88 @@ export default function AccountMenu({
 	const userCanUpdateSettings = session?.permissions?.settings?.update?.access === "full"
 
 
-	return <>
+	return <div className={clsx(
+		"flex",
+		"m-1.5",
+		"gap-1",
+		"items-start",
+		"justify-end",
+	)}>
+		<Link href="/dashboard" title="Dashboard" className={clsx(
+			"inline",
+			// "justify-self-end",
+			"pointer-events-auto",
+			// "m-1.5",
+			// "ml-13.5",
+			"group",
+			"relative",
+			"flex",
+			"rounded",
+			// Functionality
+			"cursor-pointer",
+			// Appearance
+			"bg-black/50",
+			"p-1",
+			"data-open:bg-platform-accent-600",
+			"dark:data-open:bg-platform-accent-700",
+			"rounded",
+			// Hover
+
+			"hover:duration-0",
+			"hover:bg-platform-accent-600",
+			"active:translate-px",
+			"active:bg-platform-accent-900",
+			// Transition
+			"transition-all",
+			"ease-in-out",
+			"duration-300",
+			// Outline
+			"outline-transparent",
+			"focus:outline-4",
+			"focus:outline-offset-2",
+			"focus:outline-platform-accent-500",
+		)}>
+			<div className={clsx(
+				"flex",
+				"items-center",
+				"bg-platform-accent-700",
+				"group-data-open:opacity-0",
+				"group-data-open:rotate-45",
+				"text-white",
+				"rounded-xs",
+				// "p-1",
+			)}>
+				<Icon
+					name="gaugeHigh" className={clsx(
+						"size-7",
+						"p-1",
+						// Transition
+						"transition-all",
+						"ease-in-out",
+						"duration-300",
+						"group-hover:duration-0",
+						// Diff
+						"opacity-100",
+					)} />
+				<span className={clsx(
+					"sr-only",
+					"md:not-sr-only",
+					"text-xs",
+					"font-platform-labels",
+					"md:pl-0.5",
+					"md:pr-2"
+				)}>
+					Dashboard
+				</span>
+			</div>
+		</Link>
 		{/* ACCOUNT MENU POPOVER */}
 		<Popover>
 			<PopoverButton className={clsx(
 				"justify-self-end",
 				"pointer-events-auto",
-				"m-1.5",
-				"ml-13.5",
+				// "m-1.5",
+				// "ml-13.5",
 				"group",
 				"relative",
 				"flex",
@@ -223,15 +297,17 @@ export default function AccountMenu({
 
 									<div className={clsx(
 										"px-1.5",
+										"flex",
+										"flex-col",
+										"gap-1"
 									)}>
-
+										{/* User Profile Button */}
 										<CloseButton
 											as={Link}
 											href={`/${settings.user_type_name_slug}/${session.username}`}
 											className={clsx(
 												"flex",
 												"items-center",
-												"mb-1",
 												"py-2",
 												"px-3",
 												"gap-2",
@@ -272,7 +348,7 @@ export default function AccountMenu({
 
 
 										{/* Dashboard Button */}
-										<CloseButton as={Link} href="/dashboard" className={clsx(
+										{/* <CloseButton as={Link} href="/dashboard" className={clsx(
 											"flex",
 											"items-center",
 											// "justify-center",
@@ -304,7 +380,7 @@ export default function AccountMenu({
 												"mr-2",
 											)} />
 											<span>Dashboard</span>
-										</CloseButton>
+										</CloseButton> */}
 
 
 									</div>
@@ -607,5 +683,5 @@ export default function AccountMenu({
 				)}
 			</PopoverPanel >
 		</Popover >
-	</>
+	</div>
 }
