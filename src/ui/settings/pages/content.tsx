@@ -113,15 +113,15 @@ const getMetadataFields = async () => {
 			object: settings.project_thumbnail as ImageCollection,
 			optional: true,
 		},
-		project_authors: {
-			title: "Website Authors",
-			description: "",
-			type: "select",
-			ui: "combobox",
-			options: [],
-			optional: true,
-			value: ""
-		},
+		// project_authors: {
+		// 	title: "Website Authors",
+		// 	description: "",
+		// 	type: "select",
+		// 	ui: "combobox",
+		// 	options: [],
+		// 	optional: true,
+		// 	value: ""
+		// },
 	} satisfies Record<string, ListFieldsField>
 }
 
