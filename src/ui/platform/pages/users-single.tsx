@@ -190,7 +190,7 @@ export default async function UserSinglePage({
 						{(session?.id === user.id /*|| session?.permissions?.directus_users?.update?.access === "full"*/) &&
 							<ComicButton
 								as="link"
-								href="/dashboard/profile"
+								href="/settings/profile"
 								className={clsx(
 									"mt-3"
 								)}
