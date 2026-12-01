@@ -19,25 +19,17 @@ import { getSettings } from "@/lib/directus/get-settings"
 import MainMenu from "@/ui/platform/components/nav/client/menu-main"
 import NavMenu from "@/ui/platform/components/nav/client/nav-wrapper"
 import AccountMenu from "@/ui/platform/components/nav/client/menu-account"
-/*
-	TODO:
-	- Make this page NOT a client component
-	- Make NavMenu a client component and move to its own, where it can use Pathname by itself
-	- MainMenu has to be a client component too, but it can be called from here as well, and be a child of NavMenu
-	- Once this component is no longer a client component, we can just fetch the data we need (session, settings, etc) instead of prop drilling 
-*/
+
+/**-----------------------------------
+ * NAVIGATION LAYOUT
+ * 
+ * */
 export default async function MainNav({
-	// session,
-	menu = false,
 	comic,
 	children,
-	// settings
 }: {
-	// session?: Awaited<ReturnType<typeof verifySession>>
-	menu?: boolean
 	comic?: Awaited<ReturnType<typeof getComic>>
 	children?: React.ReactNode
-	// settings: Awaited<ReturnType<typeof getSettings>>
 }) {
 	const session = await verifySession()
 	const settings = await getSettings()
@@ -80,11 +72,3 @@ function SiteHeader(props: ComponentPropsWithoutRef<"header">) {
 		{props.children}
 	</header>
 }
-
-/**-----------------------------------
- * NAVIGATION LAYOUT
- * ---
- * - Main Navigation Popover Menu
- * - User/Account Popover Menu
- * 
- * */
