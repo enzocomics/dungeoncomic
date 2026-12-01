@@ -3,6 +3,7 @@ import { verifySession } from "@/data/session"
 import { redirect } from "next/navigation"
 import DashboardRootLayoutUI from "@/ui/dashboard/layout"
 import { connection } from "next/server"
+import SettingsRootLayoutUI from "@/ui/settings/layout"
 
 export const instant = false
 
@@ -24,8 +25,8 @@ async function SettingsLayoutContent({
 	const user = await verifySession()
 	// Only show this route if the user is logged in
 	if (user)
-		return <DashboardRootLayoutUI>
+		return <SettingsRootLayoutUI>
 			{props.children}
-		</DashboardRootLayoutUI>
+		</SettingsRootLayoutUI>
 	else redirect("/login")
 }
