@@ -18,7 +18,7 @@ import { saveAccount } from "@/ui/dashboard/actions/account"
 import type { verifySession } from "@/data/session"
 import { registerSchema } from "@/lib/zod/schemas/pages"
 import { useTranslations } from "next-intl"
-import { accountSchema } from "../../functions/schema-account"
+import { accountSchema } from "../../../dashboard/functions/schema-account"
 import { marked } from "marked"
 
 export default function AccountPageForm({

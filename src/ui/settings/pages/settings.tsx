@@ -6,7 +6,7 @@ import { getSettings } from "@/lib/directus/get-settings"
 // UI
 import { PageTitleH1 } from "@/components/page"
 import { getFieldDescriptions, ListFieldsField } from "@/ui/dashboard/functions/list-fields"
-import SettingsPageForm from "@/ui/dashboard/pages/client/settings-form"
+import SettingsPageForm from "@/ui/settings/pages/client/settings-form"
 import { getComics } from "@/lib/directus/get-comics"
 import { verifySession } from "@/data/session"
 

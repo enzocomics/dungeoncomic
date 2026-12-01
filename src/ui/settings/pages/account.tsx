@@ -3,7 +3,7 @@
 import { verifySession } from "@/data/session"
 // UI
 import { PageTitleH1 } from "@/components/page"
-import AccountPageForm from "@/ui/dashboard/pages/client/account-form"
+import AccountPageForm from "@/ui/settings/pages/client/account-form"
 import { ListFieldsField } from "@/ui/dashboard/functions/list-fields"
 
 export default async function AccountPageUI() {
