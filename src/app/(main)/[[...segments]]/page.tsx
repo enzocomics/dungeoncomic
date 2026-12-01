@@ -135,28 +135,29 @@ export async function MainPageContent({
 		case "comic-named-page": {
 			const comic = await getComic({ slug: route.comicSlug })
 
-			if (route.pageSlug === "edit") {
-				if (session && (
-					comic.user_created == session.id ||
-					session.permissions?.comics?.update?.access === "full"
-				))
-					return <>
-						<EditComicTypeUI
-							action="update"
-							comicID={comic.id}
-						/>
-					</>
-				else
-					notFound()
-			} else
-				return <>
-					{/* TODO: */}
-					{route.type}: {route.pageSlug}
-				</>
+			// if (route.pageSlug === "edit") {
+			// 	if (session && (
+			// 		comic.user_created == session.id ||
+			// 		session.permissions?.comics?.update?.access === "full"
+			// 	))
+			// 		return <>
+			// 			<EditComicTypeUI
+			// 				action="update"
+			// 				comicID={comic.id}
+			// 			/>
+			// 		</>
+			// 	else
+			// 		notFound()
+			// } else
+			return <>
+				{/* TODO: */}
+				{route.type}: {route.pageSlug}
+			</>
 		}
 
 		/**----------------------------------- */
 		case "comic-single-page": {
+			const session = await verifySession()
 			const comic = await getComic({ slug: route.comicSlug! })
 			const comicPage = await getComicPage(route.comicSlug!, route.pageNum)
 			const comments = await getComments(comicPage.id as number)
@@ -169,13 +170,13 @@ export async function MainPageContent({
 					userVariables={userVariables}
 				// session={session}
 				/>
-				{/* <CommentsSection
+				<CommentsSection
 					page={comicPage}
 					comments={comments}
-					// session={session}
+					session={session}
 					variables={variables}
 					userVariables={userVariables}
-				/> */}
+				/>
 			</>
 			else notFound()
 		}
