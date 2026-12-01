@@ -99,34 +99,36 @@ export default function DashboardForm({
 		>
 
 			{Object.entries(sections).map(([name, section], index) => {
-				if (section.type == "logoBackdrop")
-					return <ListLogoBackdropFields
-						key={index}
-						logo={section.fields["logo"] || section.fields["project_logo"]}
-						backdrop={section.fields["banner"] || section.fields["project_banner"]}
-						fieldset={fieldset}
-						type={collection.name}
-					/>
-				else
-					return <FieldsetSection key={index}>
-						{section.legend &&
-							<Legend>{section.legend}</Legend>
-						}
-						{section.description &&
-							<FieldsetDescription
-								dangerouslySetInnerHTML={{
-									__html: section.description
-								}}
-							/>
-						}
-						<FieldGroup2Columns>
-							<ListFields
-								fieldsList={section.fields}
-								fieldset={fieldset}
-								fieldDescriptions={descriptions[name].fields}
-							/>
-						</FieldGroup2Columns>
-					</FieldsetSection>
+				if (!section.hidden) {
+					if (section.type == "logoBackdrop")
+						return <ListLogoBackdropFields
+							key={index}
+							logo={section.fields["logo"] || section.fields["project_logo"]}
+							backdrop={section.fields["banner"] || section.fields["project_banner"]}
+							fieldset={fieldset}
+							type={collection.name}
+						/>
+					else
+						return <FieldsetSection key={index}>
+							{section.legend &&
+								<Legend>{section.legend}</Legend>
+							}
+							{section.description &&
+								<FieldsetDescription
+									dangerouslySetInnerHTML={{
+										__html: section.description
+									}}
+								/>
+							}
+							<FieldGroup2Columns>
+								<ListFields
+									fieldsList={section.fields}
+									fieldset={fieldset}
+									fieldDescriptions={descriptions[name].fields}
+								/>
+							</FieldGroup2Columns>
+						</FieldsetSection>
+				}
 			})}
 			<input type="hidden"
 				name="schema"
