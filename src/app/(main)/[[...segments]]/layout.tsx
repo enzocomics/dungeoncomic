@@ -121,6 +121,7 @@ async function LayoutContent({
 				</>
 			notFound()
 		}
+		case "comic-dashboard-page":
 		case "comic-named-page":
 			{
 				// TODO:
@@ -137,6 +138,11 @@ async function LayoutContent({
 									<ComicSettingsLayout comic={comic}>
 										{children}
 									</ComicSettingsLayout>
+								}
+								{route.pageSlug !== "edit" &&
+									<>
+										{children}
+									</>
 								}
 							</PlatformMainArticle>
 						</ComicRootLayout>

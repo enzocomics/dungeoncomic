@@ -135,23 +135,31 @@ export async function MainPageContent({
 		case "comic-named-page": {
 			const comic = await getComic({ slug: route.comicSlug })
 
-			// if (route.pageSlug === "edit") {
-			// 	if (session && (
-			// 		comic.user_created == session.id ||
-			// 		session.permissions?.comics?.update?.access === "full"
-			// 	))
-			// 		return <>
-			// 			<EditComicTypeUI
-			// 				action="update"
-			// 				comicID={comic.id}
-			// 			/>
-			// 		</>
-			// 	else
-			// 		notFound()
-			// } else
+			if (route.pageSlug === "edit") {
+				if (session && (
+					comic.user_created == session.id ||
+					session.permissions?.comics?.update?.access === "full"
+				))
+					return <>
+						COMIC DASHBOARD LANDING
+						{/* <EditComicTypeUI
+							action="update"
+							comicID={comic.id}
+						/> */}
+					</>
+				else
+					notFound()
+			} else
+				return <>
+					{/* TODO: */}
+					{route.type}: {route.pageSlug}
+				</>
+		}
+
+		/**----------------------------------- */
+		case "comic-dashboard-page": {
 			return <>
-				{/* TODO: */}
-				{route.type}: {route.pageSlug}
+				{route.pageSlug} : {route.pageAction}
 			</>
 		}
 

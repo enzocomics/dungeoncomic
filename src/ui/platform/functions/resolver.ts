@@ -18,6 +18,12 @@ function isComicNamedPage(value: unknown) {
 	return value === "archive" || value === "edit"
 }
 
+type ComicDashboardPage = "options"
+
+function isComicDashboardPage(value: unknown) {
+	return value === "options"
+}
+
 type ContentTypePage =
 	| Awaited<ReturnType<typeof getSettings>>["comic_type_name_slug"]
 	| Awaited<ReturnType<typeof getSettings>>["comic_type_name_plural_slug"]
@@ -64,6 +70,13 @@ export type ResolvedRoute =
 			postTypeSlug?: string
 			comicSlug: Awaited<ReturnType<typeof getComic>>["slug"]
 			pageSlug: ComicNamedPage
+	  }
+	| {
+			type: "comic-dashboard-page"
+			postTypeSlug?: string
+			comicSlug: Awaited<ReturnType<typeof getComic>>["slug"]
+			pageSlug: ComicNamedPage
+			pageAction: ComicDashboardPage
 	  }
 	| {
 			type: "comic-single-page"
@@ -145,12 +158,28 @@ export async function resolveRoute(
 			// - `dungeoncomic.com/archive`
 			if (
 				!/^\d+$/.test(comicPageNumOrName) &&
-				isComicNamedPage(comicPageNumOrName)
+				isComicNamedPage(comicPageNumOrName) &&
+				!pageAction
 			)
 				return {
 					type: "comic-named-page",
 					comicSlug: comic.slug,
 					pageSlug: comicPageNumOrName,
+				}
+
+			/**----------------------------------- */
+			// If the level 1 route is NOT a number, and is the edit page
+			// - `dungeoncomic.com/edit`
+			if (
+				!/^\d+$/.test(comicPageNumOrName) &&
+				comicPageNumOrName === "edit" &&
+				isComicDashboardPage(pageAction)
+			)
+				return {
+					type: "comic-dashboard-page",
+					comicSlug: comic.slug,
+					pageSlug: comicPageNumOrName,
+					pageAction: pageAction,
 				}
 
 			/**----------------------------------- */
@@ -258,12 +287,30 @@ export async function resolveRoute(
 			// - `dungeoncomic.com/comictitle/archive`
 			if (
 				!/^\d+$/.test(comicSlugOrContentType) &&
-				isComicNamedPage(comicPageNumOrName)
+				isComicNamedPage(comicPageNumOrName) &&
+				!pageAction
 			) {
 				return {
 					type: "comic-named-page",
 					comicSlug: comicSlugOrContentType,
 					pageSlug: comicPageNumOrName,
+				}
+			}
+
+			/**----------------------------------- */
+			// If level 1 route is defined and not a number,
+			// and level 2 is the "edit" route,
+			// and level 3 is a valid comic dashboard page
+			if (
+				!/^\d+$/.test(comicSlugOrContentType) &&
+				comicPageNumOrName === "edit" &&
+				isComicDashboardPage(pageAction)
+			) {
+				return {
+					type: "comic-dashboard-page",
+					comicSlug: comicSlugOrContentType,
+					pageSlug: comicPageNumOrName,
+					pageAction: pageAction,
 				}
 			}
 
@@ -409,7 +456,8 @@ export async function resolveRoute(
 			if (
 				!/^\d+$/.test(postTypeSlug) &&
 				!/^\d+$/.test(postNameSlug) &&
-				isComicNamedPage(comicPageNumOrName)
+				isComicNamedPage(comicPageNumOrName) &&
+				!pageAction
 			) {
 				return (
 					comic && {
@@ -417,6 +465,29 @@ export async function resolveRoute(
 						postTypeSlug: postTypeSlug,
 						comicSlug: comic.slug,
 						pageSlug: comicPageNumOrName,
+					}
+				)
+			}
+
+			/**----------------------------------- */
+			// If level 1 route is defined and not a number,
+			// and level 2 is also defined and not a number,
+			// and level 3 is the edit page,
+			// and level 4 is a valid comic dashboard page: comic-dashboard-page
+			// - `dungeoncomic.com/d/tutorial/edit`
+			if (
+				!/^\d+$/.test(postTypeSlug) &&
+				!/^\d+$/.test(postNameSlug) &&
+				comicPageNumOrName === "edit" &&
+				isComicDashboardPage(pageAction)
+			) {
+				return (
+					comic && {
+						type: "comic-dashboard-page",
+						postTypeSlug: postTypeSlug,
+						comicSlug: comic.slug,
+						pageSlug: comicPageNumOrName,
+						pageAction: pageAction,
 					}
 				)
 			}
