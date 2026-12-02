@@ -8,6 +8,7 @@ import { ComponentPropsWithoutRef } from "react"
 import { DashboardNavTabLink } from "../nav-tab"
 import type { getComic } from "@/lib/directus/get-comics"
 import getComicPath from "@/ui/comic/functions/get-comic-path"
+import { firstTwoSegments } from "@/ui/comic/functions/get-first-two-path-segments"
 
 export const ClientComicSettingsNavTab = ({
 	comicPath,
@@ -23,7 +24,12 @@ export const ClientComicSettingsNavTab = ({
 } & ComponentPropsWithoutRef<typeof Link>) => {
 
 	const pathname = usePathname()
-	const isCurrent = pathname == props?.href
+	const isCurrent = pathname == props?.href || firstTwoSegments(pathname) === firstTwoSegments(String(props?.href))
+
+
+
+
+	console.log(pathname, props?.href)
 
 	// This does not take into account subpages
 
