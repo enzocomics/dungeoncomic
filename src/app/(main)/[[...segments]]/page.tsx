@@ -142,9 +142,10 @@ export async function MainPageContent({
 					comic.user_created == session.id ||
 					session.permissions?.comics?.update?.access === "full"
 				))
-					return <EditComicListPagesUI
-						comicID={comic.id}
-					/>
+					redirect("./edit/pages")
+				// return <EditComicListPagesUI
+				// 	comicID={comic.id}
+				// />
 				else
 					notFound()
 			} else
