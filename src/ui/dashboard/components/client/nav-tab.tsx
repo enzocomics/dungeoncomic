@@ -24,14 +24,9 @@ export const ClientComicSettingsNavTab = ({
 } & ComponentPropsWithoutRef<typeof Link>) => {
 
 	const pathname = usePathname()
-	const isCurrent = pathname == props?.href || firstTwoSegments(pathname) === firstTwoSegments(String(props?.href))
-
-
-
-
-	console.log(pathname, props?.href)
-
-	// This does not take into account subpages
+	const isCurrent = pathname == props?.href
+		// Allow subpages
+		|| firstTwoSegments(pathname) === firstTwoSegments(String(props?.href))
 
 	return <>
 		<DashboardNavTabLink
