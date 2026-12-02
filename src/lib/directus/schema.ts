@@ -85,7 +85,7 @@ export interface PagesCollection {
 	plot_suggestions: PlotSuggestionsCollection[]
 	allow_user_suggestions: boolean
 	allow_user_comments: boolean
-	user_comments: []
+	comments: CommentsCollection[]
 	// Routing
 	prev_pages: PageBranchesCollection[]
 	next_pages: PageBranchesCollection[]
