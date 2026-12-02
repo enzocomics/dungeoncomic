@@ -161,7 +161,16 @@ async function LayoutContent({
 							slug={comic.slug}
 						>
 							<PlatformMainArticle>
-								{children}
+								{route.pageAction === "edit" &&
+									<ComicSettingsLayout comic={comic}>
+										{children}
+									</ComicSettingsLayout>
+								}
+								{route.pageAction !== "edit" &&
+									<>
+										{children}
+									</>
+								}
 							</PlatformMainArticle>
 						</ComicRootLayout>
 					</>
