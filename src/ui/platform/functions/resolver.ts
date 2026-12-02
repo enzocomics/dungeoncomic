@@ -124,7 +124,7 @@ export async function resolveRoute(
 			//       404
 
 			// Get the possible segments
-			const [comicPageNumOrName, pageAction, invalid] = segments
+			const [comicPageNumOrName, pageAction, level3, invalid] = segments
 
 			// Comic slug is the selected frontpage comic, falling back to the first existing comic
 			let comic = settings.frontpage_comic || (await getComic({}))
@@ -179,7 +179,8 @@ export async function resolveRoute(
 			if (
 				!/^\d+$/.test(comicPageNumOrName) &&
 				comicPageNumOrName === "edit" &&
-				isComicDashboardPage(pageAction)
+				isComicDashboardPage(pageAction) &&
+				!level3
 			)
 				return {
 					type: "comic-dashboard-page",
@@ -206,7 +207,7 @@ export async function resolveRoute(
 			if (
 				!/^\d+$/.test(comicPageNumOrName) &&
 				!/^\d+$/.test(pageAction) &&
-				!invalid
+				!level3
 			) {
 				return {
 					type: "platform-user-page",
@@ -216,14 +217,18 @@ export async function resolveRoute(
 			}
 
 			/**----------------------------------- */
-			// If the level 1 route is a number + valid pageAction subroute
-			// - `dungeoncomic.com/1/edit`
-			if (/^\d+$/.test(comicPageNumOrName) && isPageAction(pageAction))
+			// If the level 1 route is edit
+			// - `dungeoncomic.com/edit/pages/1`
+			if (
+				comicPageNumOrName === "edit" &&
+				pageAction === "pages" &&
+				/^\d+$/.test(level3)
+			)
 				return {
 					type: "comic-single-page-action",
 					comicSlug: comic.slug,
-					pageNum: Number(comicPageNumOrName),
-					pageAction: pageAction,
+					pageNum: Number(level3),
+					pageAction: "edit",
 				}
 
 			/**----------------------------------- */
@@ -250,8 +255,13 @@ export async function resolveRoute(
 			//       404
 
 			// Get the possible segments
-			const [comicSlugOrContentType, comicPageNumOrName, pageAction, invalid] =
-				segments
+			const [
+				comicSlugOrContentType,
+				comicPageNumOrName,
+				level3,
+				level4,
+				invalid,
+			] = segments
 
 			// Any routes deeper than pageAction are invalid
 			if (invalid) return null
@@ -294,7 +304,7 @@ export async function resolveRoute(
 			if (
 				!/^\d+$/.test(comicSlugOrContentType) &&
 				isComicNamedPage(comicPageNumOrName) &&
-				!pageAction
+				!level3
 			) {
 				return {
 					type: "comic-named-page",
@@ -310,13 +320,14 @@ export async function resolveRoute(
 			if (
 				!/^\d+$/.test(comicSlugOrContentType) &&
 				comicPageNumOrName === "edit" &&
-				isComicDashboardPage(pageAction)
+				isComicDashboardPage(level3) &&
+				!level4
 			) {
 				return {
 					type: "comic-dashboard-page",
 					comicSlug: comicSlugOrContentType,
 					pageSlug: comicPageNumOrName,
-					pageAction: pageAction,
+					pageAction: level3,
 				}
 			}
 
@@ -328,7 +339,7 @@ export async function resolveRoute(
 			if (
 				!/^\d+$/.test(comicSlugOrContentType) &&
 				/^\d+$/.test(comicPageNumOrName) &&
-				!pageAction
+				!level3
 			) {
 				return {
 					type: "comic-single-page",
@@ -345,7 +356,7 @@ export async function resolveRoute(
 			if (
 				!/^\d+$/.test(comicSlugOrContentType) &&
 				!/^\d+$/.test(comicPageNumOrName) &&
-				!pageAction
+				!level3
 			) {
 				return {
 					type: "platform-user-page",
@@ -356,20 +367,21 @@ export async function resolveRoute(
 
 			/**----------------------------------- */
 			// If level 1 route is defined and not a number,
-			// with a subroute that IS a number,
-			// with a valid pageAction subroute
-			// : comic single page action
-			// - `dungeoncomic.com/comictitle/1/edit`
+			// and level 2 = edit,
+			// and level 3 is pages,
+			// and level 4 is a number
+			// - `dungeoncomic.com/comictitle/edit/pages/1`
 			if (
 				!/^\d+$/.test(comicSlugOrContentType) &&
-				/^\d+$/.test(comicPageNumOrName) &&
-				isPageAction(pageAction)
+				comicPageNumOrName === "edit" &&
+				level3 === "pages" &&
+				/^\d+$/.test(level4)
 			) {
 				return {
 					type: "comic-single-page-action",
 					comicSlug: comicSlugOrContentType,
-					pageNum: Number(comicPageNumOrName),
-					pageAction: pageAction,
+					pageNum: Number(level4),
+					pageAction: "edit",
 				}
 			}
 
@@ -405,7 +417,8 @@ export async function resolveRoute(
 				postTypeSlug,
 				postNameSlug,
 				comicPageNumOrName,
-				pageAction,
+				level4,
+				level5,
 				invalid,
 			] = segments
 
@@ -463,7 +476,7 @@ export async function resolveRoute(
 				!/^\d+$/.test(postTypeSlug) &&
 				!/^\d+$/.test(postNameSlug) &&
 				isComicNamedPage(comicPageNumOrName) &&
-				!pageAction
+				!level4
 			) {
 				return (
 					comic && {
@@ -485,7 +498,8 @@ export async function resolveRoute(
 				!/^\d+$/.test(postTypeSlug) &&
 				!/^\d+$/.test(postNameSlug) &&
 				comicPageNumOrName === "edit" &&
-				isComicDashboardPage(pageAction)
+				isComicDashboardPage(level4) &&
+				!level5
 			) {
 				return (
 					comic && {
@@ -493,7 +507,7 @@ export async function resolveRoute(
 						postTypeSlug: postTypeSlug,
 						comicSlug: comic.slug,
 						pageSlug: comicPageNumOrName,
-						pageAction: pageAction,
+						pageAction: level4,
 					}
 				)
 			}
@@ -507,7 +521,7 @@ export async function resolveRoute(
 				!/^\d+$/.test(postTypeSlug) &&
 				!/^\d+$/.test(postNameSlug) &&
 				/^\d+$/.test(comicPageNumOrName) &&
-				!pageAction
+				!level4
 			) {
 				return (
 					comic && {
@@ -522,22 +536,25 @@ export async function resolveRoute(
 			/**----------------------------------- */
 			// If level 1 route is defined and not a number,
 			// and level 2 is also defined and not a number,
-			// and level 3 is a number,
-			// and level 4 is a valid page action
-			// - `dungeoncomic.com/d/tutorial/1/edit`
+			// and level 3 is "edit",
+			// and level 4 is "pages",
+			// and level 5 is the page number
+			// - `dungeoncomic.com/d/tutorial/edit/1`
 			if (
 				!/^\d+$/.test(postTypeSlug) &&
 				!/^\d+$/.test(postNameSlug) &&
-				/^\d+$/.test(comicPageNumOrName) &&
-				isPageAction(pageAction)
+				comicPageNumOrName === "edit" &&
+				level4 === "pages" &&
+				// /^\d+$/.test(comicPageNumOrName) &&
+				/^\d+$/.test(level5)
 			) {
 				return (
 					comic && {
 						type: "comic-single-page-action",
 						postTypeSlug: postTypeSlug,
 						comicSlug: comic.slug,
-						pageNum: Number(comicPageNumOrName),
-						pageAction: pageAction,
+						pageNum: Number(level5),
+						pageAction: comicPageNumOrName,
 					}
 				)
 			}
