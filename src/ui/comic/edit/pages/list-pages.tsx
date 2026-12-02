@@ -16,6 +16,7 @@ import { marked } from "marked"
 import { getComic, getComics } from "@/lib/directus/get-comics"
 import { ComicButton } from "@/components/input/button"
 import { getPages } from "@/lib/directus/get-pages"
+import getComicPath from "@/ui/comic/functions/get-comic-path"
 
 
 export default async function EditComicListPagesUI({
@@ -24,6 +25,7 @@ export default async function EditComicListPagesUI({
 	comicID?: number
 }) {
 	const settings = await getSettings()
+
 	// const sections = await getSections(comicID, formType)
 	// const fieldDescriptions = await getFieldDescriptions(sections)
 
@@ -35,6 +37,8 @@ export default async function EditComicListPagesUI({
 			_eq: comicID
 		}
 	}) : [null]
+
+	const comicPath = comic ? await getComicPath(comic) : ""
 
 	const pages = await getPages({
 		comic: {
@@ -80,7 +84,7 @@ export default async function EditComicListPagesUI({
 		</PageTitleH1>
 		{pages && pages.length > 0 ? pages.map((page, index) => {
 			return <Link key={index}
-				href={`/d/tutorial/${page.comic_pagenum}/edit`}
+				href={`${comicPath}/edit/pages/${page.comic_pagenum}`}
 			>
 				{page.comic_pagenum} - {page.title} <br />
 				{page.status} <br /> <br />
