@@ -34,7 +34,7 @@ export default async function ComicSettingsLayout({
 			<ClientComicSettingsNavTab
 				icon="fileLines"
 				comicPath={comicPath}
-				href={`${comicPath}/edit`}
+				href={`${comicPath}/edit/pages`}
 			>
 				Pages
 			</ClientComicSettingsNavTab>
