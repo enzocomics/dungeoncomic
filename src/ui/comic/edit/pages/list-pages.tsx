@@ -13,10 +13,11 @@ import { PageTitleH1 } from "@/components/page"
 import { getFieldDescriptions, ListFieldsField, SettingsSection } from "@/ui/dashboard/functions/list-fields"
 import DashboardForm, { type CollectionDataAction } from "@/ui/dashboard/components/client/form"
 import { marked } from "marked"
-import { getComic, getComics } from "@/lib/directus/get-comics"
+import { getComic, getComicPage, getComics } from "@/lib/directus/get-comics"
 import { ComicButton } from "@/components/input/button"
 import { getPages } from "@/lib/directus/get-pages"
 import getComicPath from "@/ui/comic/functions/get-comic-path"
+import { ComponentPropsWithoutRef } from "react"
 
 
 export default async function EditComicListPagesUI({
@@ -81,14 +82,94 @@ export default async function EditComicListPagesUI({
 					<span>Pages</span>
 				</span>
 			</div>
+
+			<ComicButton as="link"
+				href={`${comicPath}/page/create`}
+				className={clsx(
+					"ml-auto",
+					"md:w-auto!",
+					"text-sm!",
+					"h-9",
+					"self-end",
+				)}>
+				<Icon name="plus" className={clsx(
+					"size-4",
+					"mr-2"
+				)} />
+				New Page
+			</ComicButton>
 		</PageTitleH1>
-		{pages && pages.length > 0 ? pages.map((page, index) => {
-			return <Link key={index}
-				href={`${comicPath}/edit/pages/${page.comic_pagenum}`}
-			>
-				{page.comic_pagenum} - {page.title} <br />
-				{page.status} <br /> <br />
-			</Link>
-		}) : <>No pages exist</>}
+		<div className={clsx(
+			"grid",
+			"gap-y-2",
+		)}>
+			{pages && pages.length > 0 ? pages.map((page, index) => {
+				return <ComicPageListItem key={index}
+					href={`${comicPath}/edit/pages/${page.comic_pagenum}`}
+					page={page}
+				>
+
+				</ComicPageListItem>
+			}) : <>No pages exist</>}
+		</div>
 	</>
+}
+
+const ComicPageListItem = ({
+	page,
+	...props
+}: {
+	page: Awaited<ReturnType<typeof getPages>>[number]
+} & ComponentPropsWithoutRef<typeof Link>) => {
+	return <Link
+		{...props}
+		className={clsx(
+			"flex",
+			"flex-wrap",
+			"md:grid",
+			"md:grid-cols-5",
+			"p-4",
+			"rounded",
+			// "border-2",
+			"border-neutral-200",
+			"bg-neutral-100",
+			"dark:bg-neutral-950",
+			props.className
+		)}
+	>
+		<div className={clsx(
+			// "basis-auto"
+			"w-1/4",
+		)}>{page.comic_pagenum}</div>
+
+		{/* <div className={clsx(
+			""
+		)}>{page.thumbnail?.filename_disk} </div> */}
+
+		<div className={clsx(
+			"grow",
+			"w-3/4",
+			"flex",
+			"flex-col",
+			// "basis-full",
+		)}>
+			<span className={clsx(
+				"font-bold"
+			)}>{page.title}</span>
+			<span className={clsx(
+				"italic"
+			)}>{page.subtitle}</span>
+		</div>
+
+		<div className={clsx(
+		)}>{page.status}</div>
+
+		<div className={clsx(
+			""
+		)}>{page.comments_count}</div>
+		<div className={clsx(
+			""
+		)}></div>
+
+	</Link>
 }
