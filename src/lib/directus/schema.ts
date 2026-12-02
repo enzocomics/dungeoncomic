@@ -69,7 +69,7 @@ export interface ComicsCollection {
 /** ------------------------------------------------ **/
 export interface PagesCollection {
 	// Details
-	comic: ComicsCollection
+	comic: ComicsCollection | number
 	comic_pagenum: number
 	status: "published" | "scheduled" | "draft" | "private"
 	title: string
