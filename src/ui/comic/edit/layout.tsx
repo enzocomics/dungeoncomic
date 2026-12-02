@@ -6,6 +6,7 @@ import { ClientComicSettingsNavTab, ClientDashboardNavTab } from "@/ui/dashboard
 import type { getComic } from "@/lib/directus/get-comics"
 import getComicPath from "@/ui/comic/functions/get-comic-path"
 import clsx from "clsx"
+import { getSettings } from "@/lib/directus/get-settings"
 
 
 export default async function ComicSettingsLayout({
@@ -15,6 +16,19 @@ export default async function ComicSettingsLayout({
 	} & PropsWithChildren) {
 
 	const comicPath = await getComicPath(comic)
+	const settings = await getSettings()
+	let segments
+	switch (settings.routing_mode) {
+		case "single-single": {
+			segments = 2
+		} break
+		case "single-multiple": {
+			segments = 3
+		} break
+		case "multiple-multiple": {
+			segments = 4
+		} break
+	}
 
 	return <>
 		<DashboardNav>
@@ -28,6 +42,7 @@ export default async function ComicSettingsLayout({
 					"text-white",
 					"hover:bg-override-accent-700!",
 				)}
+				segments={segments}
 			><span className={clsx(
 				// "sr-only"
 			)}>Dashboard</span></ClientComicSettingsNavTab>
@@ -35,6 +50,7 @@ export default async function ComicSettingsLayout({
 				icon="fileLines"
 				comicPath={comicPath}
 				href={`${comicPath}/edit/pages`}
+				segments={segments}
 			>
 				Pages
 			</ClientComicSettingsNavTab>
@@ -42,6 +58,7 @@ export default async function ComicSettingsLayout({
 				comicPath={comicPath}
 				href={`${comicPath}/edit/content`}
 				icon="fileLines"
+				segments={segments}
 			>
 				Content
 			</ClientComicSettingsNavTab>
@@ -49,6 +66,7 @@ export default async function ComicSettingsLayout({
 				comicPath={comicPath}
 				href={`${comicPath}/edit/theme`}
 				icon="paintbrush"
+				segments={segments}
 			>
 				Theme
 			</ClientComicSettingsNavTab>
@@ -56,6 +74,7 @@ export default async function ComicSettingsLayout({
 				icon="gear"
 				comicPath={comicPath}
 				href={`${comicPath}/edit/settings`}
+				segments={segments}
 			>
 				Settings
 			</ClientComicSettingsNavTab>
