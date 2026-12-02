@@ -28,6 +28,7 @@ export const getPages = async (
 						"description",
 					],
 				},
+				"count(comments)",
 			],
 		}),
 	)
