@@ -8,25 +8,27 @@ import { ComponentPropsWithoutRef } from "react"
 import { DashboardNavTabLink } from "../nav-tab"
 import type { getComic } from "@/lib/directus/get-comics"
 import getComicPath from "@/ui/comic/functions/get-comic-path"
-import { firstTwoSegments } from "@/ui/comic/functions/get-first-two-path-segments"
+import { firstPathSegments } from "@/ui/comic/functions/get-path-segments"
 
 export const ClientComicSettingsNavTab = ({
 	comicPath,
 	icon,
 	iconOnly = false,
 	iconRight = false,
+	segments,
 	...props
 }: {
 	comicPath?: Awaited<ReturnType<typeof getComicPath>>
 	icon?: keyof typeof icons
 	iconOnly?: boolean
 	iconRight?: boolean
+	segments?: number
 } & ComponentPropsWithoutRef<typeof Link>) => {
 
 	const pathname = usePathname()
 	const isCurrent = pathname == props?.href
 		// Allow subpages
-		|| firstTwoSegments(pathname) === firstTwoSegments(String(props?.href))
+		|| firstPathSegments(pathname, segments) === firstPathSegments(String(props?.href), segments)
 
 	return <>
 		<DashboardNavTabLink
