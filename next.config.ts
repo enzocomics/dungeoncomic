@@ -11,6 +11,11 @@ const url = new URL(directusURL)
 /**----------------------------------- */
 // NEXT.JS CONFIGURATION
 const nextConfig: NextConfig = {
+	agentRules: false,
+	experimental: {
+		agentFeedback: false,
+		agentUpgrade: false,
+	},
 	cacheComponents: true,
 	partialPrefetching: true,
 	output: "standalone",
