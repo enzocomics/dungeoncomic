@@ -137,64 +137,72 @@ export async function MainPageContent({
 		case "comic-named-page": {
 			const comic = await getComic({ slug: route.comicSlug })
 
-			if (route.pageSlug === "edit") {
-				if (session && (
-					comic.user_created == session.id ||
-					session.permissions?.comics?.update?.access === "full"
-				))
-					redirect("./edit/pages")
-				// return <EditComicListPagesUI
-				// 	comicID={comic.id}
-				// />
-				else
-					notFound()
-			} else
-				return <>
-					{/* TODO: */}
-					{route.type}: {route.pageSlug}
-				</>
+			// if (route.pageSlug === "edit") {
+			// 	if (session && (
+			// 		comic.user_created == session.id ||
+			// 		session.permissions?.comics?.update?.access === "full"
+			// 	))
+			// 		redirect("./edit/pages")
+			// 	// return <EditComicListPagesUI
+			// 	// 	comicID={comic.id}
+			// 	// />
+			// 	else
+			// 		notFound()
+			// } else
+			return <>
+				{/* TODO: */}
+				{route.type}: {route.pageSlug}
+			</>
 		}
 
 		/**----------------------------------- */
 		case "comic-dashboard-page": {
 			const comic = await getComic({ slug: route.comicSlug })
-			switch (route.pageAction) {
-				case "settings": {
-					return <>
-						<EditComicTypeUI
-							action="update"
-							comicID={comic.id}
-							formType="settings"
-						/>
-					</>
+			if (route.pageSlug === "edit")
+				switch (route.pageAction) {
+					case "settings": {
+						return <>
+							<EditComicTypeUI
+								action="update"
+								comicID={comic.id}
+								formType="settings"
+							/>
+						</>
+					}
+					case "theme": {
+						return <>
+							<EditComicTypeUI
+								action="update"
+								comicID={comic.id}
+								formType="theme"
+							/>
+						</>
+					}
+					case "content": {
+						return <>
+							<EditComicContentUI
+								comicID={comic.id}
+							/>
+						</>
+					}
+					case "pages": {
+						return <>
+							<EditComicListPagesUI
+								comicID={comic.id}
+							/>
+						</>
+					}
 				}
-				case "theme": {
-					return <>
-						<EditComicTypeUI
-							action="update"
-							comicID={comic.id}
-							formType="theme"
-						/>
-					</>
-				}
-				case "content": {
-					return <>
-						<EditComicContentUI
-							comicID={comic.id}
-						/>
-					</>
-				}
-				case "pages": {
-					return <>
-						<EditComicListPagesUI
-							comicID={comic.id}
-						/>
-					</>
-				}
-			}
-			return <>
-				{route.pageSlug} : {route.pageAction}
-			</>
+			if (route.pageSlug === "create")
+				return <>Create Comic Page UI Here</>
+			notFound()
+		}
+
+
+		/**----------------------------------- */
+		case "comic-dashboard-action": {
+			// Redirected in the layout
+			notFound()
 		}
 
 		/**----------------------------------- */
