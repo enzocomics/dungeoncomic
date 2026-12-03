@@ -21,7 +21,10 @@ export default async function SettingsRootLayoutUI({
 						href={item.href}
 						icon={item.icon}
 						className={clsx(
-							item.name == "Content" && "ml-auto",
+							item.name == "Content" && [
+								"ml-2",
+								"md:ml-auto"
+							],
 						)}>
 						{item.name}
 					</ClientDashboardNavTab>

@@ -14,7 +14,7 @@ export const DashboardNavTabLink = ({ ...props }: {} & ComponentPropsWithoutRef<
 			"text-sm",
 			"text-base-content/30",
 			"rounded",
-			"rounded-b-none",
+			"md:rounded-b-none",
 			"border-b-2",
 			"border-b-transparent",
 			"bg-base-2/40",
