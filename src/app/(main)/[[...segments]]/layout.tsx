@@ -1,6 +1,6 @@
 /**----------------------------------- */
 // LIBRARIES
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 // DATA
 import { getSettings } from "@/lib/directus/get-settings"
 // FUNCTIONS
@@ -121,6 +121,12 @@ async function LayoutContent({
 				</>
 			notFound()
 		}
+		/**----------------------------------- */
+		case "comic-dashboard-action": {
+			// Navigating to the naked subroute redirects to the comic edit dashboard
+			redirect("./edit/pages")
+		}
+		/**----------------------------------- */
 		case "comic-dashboard-page":
 		case "comic-named-page":
 			{
@@ -134,12 +140,12 @@ async function LayoutContent({
 							slug={comic.slug}
 						>
 							<PlatformMainArticle>
-								{route.pageSlug === "edit" &&
+								{(route.pageSlug === "edit" || route.pageSlug === "create") &&
 									<ComicSettingsLayout comic={comic}>
 										{children}
 									</ComicSettingsLayout>
 								}
-								{route.pageSlug !== "edit" &&
+								{(route.pageSlug !== "edit" && route.pageSlug !== "create") &&
 									<>
 										{children}
 									</>
@@ -149,6 +155,8 @@ async function LayoutContent({
 					</>
 				notFound()
 			}
+
+		/**----------------------------------- */
 		case "comic-single-page-action":
 			{
 				// TODO:
