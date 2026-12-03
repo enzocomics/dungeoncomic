@@ -16,16 +16,13 @@ export default async function SettingsRootLayoutUI({
 		<DashboardNav>
 			{session && accountMenuNavigation(session)?.map((item, index) => {
 				if (item && item.href)
-					return <ClientDashboardNavTab key={index} href={item.href} className={clsx(
-						item.name == "Content" && "ml-auto",
-					)}>
-						{item.icon &&
-							<Icon name={item.icon} className={clsx(
-								"size-4",
-								"mr-2",
-								"text-current/50",
-							)} />
-						}
+					return <ClientDashboardNavTab
+						key={index}
+						href={item.href}
+						icon={item.icon}
+						className={clsx(
+							item.name == "Content" && "ml-auto",
+						)}>
 						{item.name}
 					</ClientDashboardNavTab>
 			}

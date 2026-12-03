@@ -10,7 +10,7 @@ import type { getComic } from "@/lib/directus/get-comics"
 import getComicPath from "@/ui/comic/functions/get-comic-path"
 import { firstPathSegments, lastPathSegment } from "@/ui/comic/functions/get-path-segments"
 
-export const ClientComicSettingsNavTab = ({
+export const ClientDashboardNavTab = ({
 	comicPath,
 	icon,
 	iconOnly = false,
@@ -56,56 +56,6 @@ export const ClientComicSettingsNavTab = ({
 				<Icon name={icon} className={clsx(
 					"size-4",
 				)} />
-			}
-		</DashboardNavTabLink>
-	</>
-}
-
-
-export const ClientDashboardNavTab = ({
-	icon,
-	iconRight = false,
-	postTypeSlug,
-	...props
-}: {
-	icon?: keyof typeof icons
-	iconRight?: boolean
-	href?: string
-	postTypeSlug?: string
-} & ComponentPropsWithoutRef<typeof Link>) => {
-
-	const pathname = usePathname()
-
-	const isCurrent = (
-		pathname == props?.href || // if the pathname is equal to the href
-		(
-			postTypeSlug &&
-			pathname.startsWith(`/dashboard/${postTypeSlug}`) &&
-			!props?.href.startsWith("/dashboard/profile") &&
-			!props?.href.startsWith("/dashboard/account") &&
-			!props?.href.startsWith("/dashboard/theme") &&
-			!props?.href.startsWith("/dashboard/settings")
-		)
-	) || undefined
-
-	return <>
-		<DashboardNavTabLink
-			data-current={isCurrent ? true : undefined}
-			{...props}
-		>
-			{icon && !iconRight &&
-				<Icon name={icon} className={clsx(
-					"size-4",
-					"mr-1.5",
-				)} />
-			}
-			{props.children}
-			{icon && iconRight &&
-				<Icon name={icon} className={clsx(
-					"size-4",
-					"ml-1.5",
-				)} />
-
 			}
 		</DashboardNavTabLink>
 	</>

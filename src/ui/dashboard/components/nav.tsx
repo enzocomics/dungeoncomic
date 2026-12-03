@@ -11,7 +11,7 @@ export const DashboardNav = (props: ComponentPropsWithoutRef<"nav">) => {
 			"md:pb-0",
 			"md:px-0",
 			"md:px-2",
-			"hidden",
+			// "hidden",
 			"md:flex",
 			"flex-row",
 			"flex-wrap",

@@ -16,7 +16,10 @@ export default async function DashboardRootLayoutUI({
 	const userCanUpdateSettings = session?.permissions?.settings?.update?.access === "full"
 	return <>
 		<DashboardNav>
-			<ClientDashboardNavTab postTypeSlug={settings.comic_type_name_slug} href="/dashboard" icon="gaugeHigh">Dashboard</ClientDashboardNavTab>
+			<ClientDashboardNavTab
+				icon="gaugeHigh"
+				href={`/dashboard`}
+			>Dashboard</ClientDashboardNavTab>
 		</DashboardNav>
 		<DashboardSection>
 			{children}

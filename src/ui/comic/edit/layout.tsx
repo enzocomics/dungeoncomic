@@ -2,7 +2,7 @@ import { ComponentPropsWithoutRef, PropsWithChildren } from "react"
 import { verifySession } from "@/data/session"
 import { redirect } from "next/navigation"
 import { DashboardNav, DashboardSection } from "@/ui/dashboard/components/nav"
-import { ClientComicSettingsNavTab, ClientDashboardNavTab } from "@/ui/dashboard/components/client/nav-tab"
+import { ClientDashboardNavTab } from "@/ui/dashboard/components/client/nav-tab"
 import type { getComic } from "@/lib/directus/get-comics"
 import getComicPath from "@/ui/comic/functions/get-comic-path"
 import clsx from "clsx"
@@ -32,7 +32,7 @@ export default async function ComicSettingsLayout({
 
 	return <>
 		<DashboardNav>
-			<ClientComicSettingsNavTab
+			<ClientDashboardNavTab
 				icon="anglesLeft"
 				// iconOnly={true}
 				href={`/dashboard`}
@@ -45,39 +45,39 @@ export default async function ComicSettingsLayout({
 				segments={segments}
 			><span className={clsx(
 				// "sr-only"
-			)}>Dashboard</span></ClientComicSettingsNavTab>
-			<ClientComicSettingsNavTab
+			)}>Dashboard</span></ClientDashboardNavTab>
+			<ClientDashboardNavTab
 				icon="fileLines"
 				comicPath={comicPath}
 				href={`${comicPath}/edit/pages`}
 				segments={segments}
 			>
 				Pages
-			</ClientComicSettingsNavTab>
-			<ClientComicSettingsNavTab
+			</ClientDashboardNavTab>
+			<ClientDashboardNavTab
 				comicPath={comicPath}
 				href={`${comicPath}/edit/content`}
 				icon="fileLines"
 				segments={segments}
 			>
 				Content
-			</ClientComicSettingsNavTab>
-			<ClientComicSettingsNavTab
+			</ClientDashboardNavTab>
+			<ClientDashboardNavTab
 				comicPath={comicPath}
 				href={`${comicPath}/edit/theme`}
 				icon="paintbrush"
 				segments={segments}
 			>
 				Theme
-			</ClientComicSettingsNavTab>
-			<ClientComicSettingsNavTab
+			</ClientDashboardNavTab>
+			<ClientDashboardNavTab
 				icon="gear"
 				comicPath={comicPath}
 				href={`${comicPath}/edit/settings`}
 				segments={segments}
 			>
 				Settings
-			</ClientComicSettingsNavTab>
+			</ClientDashboardNavTab>
 		</DashboardNav>
 		<DashboardSection>
 			{props.children}
