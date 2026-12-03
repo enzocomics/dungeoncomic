@@ -8,7 +8,7 @@ import { ComponentPropsWithoutRef } from "react"
 import { DashboardNavTabLink } from "../nav-tab"
 import type { getComic } from "@/lib/directus/get-comics"
 import getComicPath from "@/ui/comic/functions/get-comic-path"
-import { firstPathSegments } from "@/ui/comic/functions/get-path-segments"
+import { firstPathSegments, lastPathSegment } from "@/ui/comic/functions/get-path-segments"
 
 export const ClientComicSettingsNavTab = ({
 	comicPath,
@@ -29,6 +29,12 @@ export const ClientComicSettingsNavTab = ({
 	const isCurrent = pathname == props?.href
 		// Allow subpages
 		|| firstPathSegments(pathname, segments) === firstPathSegments(String(props?.href), segments)
+		// Allow create & edit to still be current TODO: Clean this up somehow
+		|| (
+			lastPathSegment(pathname, 2) === "create"
+			&& lastPathSegment(String(props?.href), 2) === "edit"
+			&& lastPathSegment(pathname, 1) === lastPathSegment(String(props?.href), 1)
+		)
 
 	return <>
 		<DashboardNavTabLink
