@@ -28,6 +28,7 @@ export const atkinsonHyperlegible = Atkinson_Hyperlegible({
 	display: "swap",
 	variable: "--font-atkinson-hyperlegible",
 	fallback: ["sans-serif"],
+	adjustFontFallback: false,
 })
 
 export const bebasNeue = Bebas_Neue({
@@ -37,6 +38,7 @@ export const bebasNeue = Bebas_Neue({
 	display: "swap",
 	variable: "--font-bebas-neue",
 	fallback: ["sans-serif"],
+	adjustFontFallback: false,
 })
 
 export const chicle = Chicle({
@@ -46,6 +48,7 @@ export const chicle = Chicle({
 	display: "swap",
 	variable: "--font-chicle",
 	fallback: ["fantasy"],
+	adjustFontFallback: false,
 })
 
 export const caesarDressing = Caesar_Dressing({
@@ -55,6 +58,7 @@ export const caesarDressing = Caesar_Dressing({
 	display: "swap",
 	variable: "--font-caesar-dressing",
 	fallback: ["fantasy"],
+	adjustFontFallback: false,
 })
 
 export const comicNeue = Comic_Neue({
@@ -64,6 +68,7 @@ export const comicNeue = Comic_Neue({
 	display: "swap",
 	variable: "--font-comic-neue",
 	fallback: ["sans-serif"],
+	adjustFontFallback: false,
 })
 
 export const germaniaOne = Germania_One({
@@ -73,6 +78,7 @@ export const germaniaOne = Germania_One({
 	display: "swap",
 	variable: "--font-germania-one",
 	fallback: ["fantasy"],
+	adjustFontFallback: false,
 })
 
 export const greatVibes = Great_Vibes({
@@ -82,6 +88,7 @@ export const greatVibes = Great_Vibes({
 	display: "swap",
 	variable: "--font-great-vibes",
 	fallback: ["cursive"],
+	adjustFontFallback: false,
 })
 
 export const googleSansCode = Google_Sans_Code({
@@ -91,6 +98,7 @@ export const googleSansCode = Google_Sans_Code({
 	display: "swap",
 	variable: "--font-google-sans-code",
 	fallback: ["mono"],
+	adjustFontFallback: false,
 })
 
 export const inter = Inter({
@@ -100,6 +108,7 @@ export const inter = Inter({
 	display: "swap",
 	variable: "--font-inter",
 	fallback: ["sans-serif"],
+	adjustFontFallback: false,
 })
 
 export const lexend = Lexend({
@@ -109,6 +118,7 @@ export const lexend = Lexend({
 	display: "swap",
 	variable: "--font-lexend",
 	fallback: ["sans-serif"],
+	adjustFontFallback: false,
 })
 
 export const lora = Lora({
@@ -118,6 +128,7 @@ export const lora = Lora({
 	display: "swap",
 	variable: "--font-lora",
 	fallback: ["serif"],
+	adjustFontFallback: false,
 })
 
 export const manufacturingConsent = Manufacturing_Consent({
@@ -127,6 +138,7 @@ export const manufacturingConsent = Manufacturing_Consent({
 	display: "swap",
 	variable: "--font-manufacturing-consent",
 	fallback: ["cursive"],
+	adjustFontFallback: false,
 })
 
 export const montserrat = Montserrat({
@@ -136,6 +148,7 @@ export const montserrat = Montserrat({
 	display: "swap",
 	variable: "--font-montserrat",
 	fallback: ["sans-serif"],
+	adjustFontFallback: false,
 })
 
 export const pressStart2P = Press_Start_2P({
@@ -145,6 +158,7 @@ export const pressStart2P = Press_Start_2P({
 	display: "swap",
 	variable: "--font-press-start-2p",
 	fallback: ["sans-serif"],
+	adjustFontFallback: false,
 })
 
 export const robotoMono = Roboto_Mono({
@@ -154,6 +168,7 @@ export const robotoMono = Roboto_Mono({
 	display: "swap",
 	variable: "--font-roboto-mono",
 	fallback: ["mono"],
+	adjustFontFallback: false,
 })
 
 export const sancreek = Sancreek({
@@ -163,6 +178,7 @@ export const sancreek = Sancreek({
 	display: "swap",
 	variable: "--font-sancreek",
 	fallback: ["serif"],
+	adjustFontFallback: false,
 })
 
 export const uncialAntiqua = Uncial_Antiqua({
@@ -172,6 +188,7 @@ export const uncialAntiqua = Uncial_Antiqua({
 	display: "swap",
 	variable: "--font-uncial-antiqua",
 	fallback: ["serif"],
+	adjustFontFallback: false,
 })
 
 export const fonts = {
