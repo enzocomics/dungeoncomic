@@ -26,7 +26,7 @@ export const ComicPageListItem = ({
 		"hover:opacity-75",
 		props.className
 	)}
-		onClick={() => href && router.push(href)}
+	// onClick={() => href && router.push(href)}
 	>
 		{/* <Link
             {...props}
@@ -50,7 +50,8 @@ export const ComicPageListItem = ({
 			"text-right",
 			"font-bold",
 			// "align-top"
-		)}>
+		)}
+		>
 			{page.comic_pagenum}
 		</td>
 
@@ -64,23 +65,24 @@ export const ComicPageListItem = ({
 			"p-4",
 		)}>
 			<span className={clsx(
-				"font-bold"
+				// "font-bold",
+				"text-sm"
 			)}>
 				{page.title}
 			</span>
 			<span className={clsx(
 				"italic",
-				"text-sm"
+				"text-xs"
 			)}>{page.subtitle}</span>
 			<span className={clsx(
 				"sm:hidden",
 				"text-xs",
-				"pt-1.5",
+				"pt-2",
 				"flex",
 				"items-center"
 			)}>
 				<Icon name="circleCheck" className="size-4 text-green-600 mr-1" />
-				<span className="capitalize"><span className="text-green-600 font-bold">{page.status}</span></span>
+				<span className="capitalize"><span className="text-green-600">{page.status}</span></span>
 				<span className="px-1.5 text-current/25">|</span>
 
 				<Icon name="message" className="size-4 text-current/50 mr-1" />
@@ -91,7 +93,7 @@ export const ComicPageListItem = ({
 		</td>
 
 		<td className={clsx(
-			"p-2",
+			"p-4",
 			"hidden",
 			"sm:table-cell",
 			"text-xs",
@@ -102,12 +104,27 @@ export const ComicPageListItem = ({
 		</td>
 
 		<td className={clsx(
-			"p-4",
+			"py-4",
+			"px-1.5",
 			"hidden",
 			"sm:table-cell",
 			"text-center",
 			"text-sm",
-		)}>{page.comments_count}</td>
+			"font-platform-mono"
+		)}>
+			<span className={clsx(
+				"bg-neutral-500/7",
+				"dark:bg-neutral-850",
+				"py-1",
+				"px-1",
+
+				"block",
+				"rounded"
+			)}>
+				{/* {String(page.comments_count) !== "0" ? page.comments_count : ""} */}
+				{page.comments_count}
+			</span>
+		</td>
 
 		{/* </Link> */}
 	</tr>

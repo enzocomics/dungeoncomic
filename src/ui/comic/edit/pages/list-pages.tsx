@@ -100,63 +100,73 @@ export default async function EditComicListPagesUI({
 				New Page
 			</ComicButton>
 		</PageTitleH1>
-		<table className={clsx(
-			"w-full",
-			"border-separate",
-			"border-spacing-y-1"
-		)}>
-			<thead>
-				<tr className={clsx(
-					"text-left",
-					"text-xs",
-					"bg-neutral-200",
-				)}>
-					<th className={clsx(
-						"px-4",
-						"py-2",
-						"text-right"
-					)}>#</th>
-					<th className={clsx(
-						"px-4",
-						"py-2"
-					)}>Page Title</th>
-					<th className={clsx(
-						"hidden",
-						"sm:table-cell",
-						"px-4",
-						"py-2"
-					)}>Status</th>
-					<th className={clsx(
-						"hidden",
-						"sm:table-cell",
-						"px-4",
-						"py-2",
-						"text-center",
-						"align-middle"
-					)}>
-						<Icon name="message" className={clsx(
-							"size-4",
-							"inline-block",
-							"translate-x-px"
-						)} />
-					</th>
-				</tr>
+		{pages && pages.length > 0 ?
+			<table className={clsx(
+				"w-full",
+				"border-separate",
+				"border-spacing-y-0.5",
+				"border-spacing-x-0.5",
 
-			</thead>
-			<tbody className={clsx(
-				"gap-2",
 			)}>
-				{pages && pages.length > 0 ? pages.map((page, index) => {
-					return <ComicPageListItem
-						key={index}
-						href={`${comicPath}/edit/pages/${page.comic_pagenum}`}
-						page={page}
-					>
+				<thead>
+					<tr className={clsx(
+						"text-left",
+						"text-xs",
+						"bg-neutral-200",
+						"dark:bg-neutral-800/50",
+					)}>
+						<th className={clsx(
+							"px-4",
+							"py-2",
+							"text-right",
+						)}>#</th>
+						<th className={clsx(
+							"px-4",
+							"py-2"
+						)}>Page Title</th>
+						<th className={clsx(
+							"hidden",
+							"sm:table-cell",
+							"px-4",
+							"py-2"
+						)}>Status</th>
+						<th className={clsx(
+							"hidden",
+							"sm:table-cell",
+							"px-4",
+							"py-2",
+							"text-center",
+							"align-middle"
+						)}>
+							<Icon name="message" className={clsx(
+								"size-4",
+								"inline-block",
+								"translate-x-px"
+							)} />
+						</th>
+					</tr>
 
-					</ComicPageListItem>
-				}) : <>No pages exist</>}
-			</tbody>
-		</table>
+				</thead>
+				<tbody className={clsx(
+					"gap-2",
+				)}>
+					{pages.map((page, index) => {
+						return <ComicPageListItem
+							key={index}
+							href={`${comicPath}/edit/pages/${page.comic_pagenum}`}
+							page={page}
+						>
+
+						</ComicPageListItem>
+					})
+					}
+				</tbody>
+			</table>
+			:
+			<>
+				No pages exist
+			</>
+		}
 	</>
 }
 
