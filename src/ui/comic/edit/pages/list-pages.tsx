@@ -17,7 +17,8 @@ import { getComic, getComicPage, getComics } from "@/lib/directus/get-comics"
 import { ComicButton } from "@/components/input/button"
 import { getPages } from "@/lib/directus/get-pages"
 import getComicPath from "@/ui/comic/functions/get-comic-path"
-import { ComponentPropsWithoutRef } from "react"
+import { ComicPageListItem } from "./client/comic-page-list-item"
+import { m } from "motion/react"
 
 
 export default async function EditComicListPagesUI({
@@ -99,77 +100,63 @@ export default async function EditComicListPagesUI({
 				New Page
 			</ComicButton>
 		</PageTitleH1>
-		<div className={clsx(
-			"grid",
-			"gap-y-2",
+		<table className={clsx(
+			"w-full",
+			"border-separate",
+			"border-spacing-y-1"
 		)}>
-			{pages && pages.length > 0 ? pages.map((page, index) => {
-				return <ComicPageListItem key={index}
-					href={`${comicPath}/edit/pages/${page.comic_pagenum}`}
-					page={page}
-				>
+			<thead>
+				<tr className={clsx(
+					"text-left",
+					"text-xs",
+					"bg-neutral-200",
+				)}>
+					<th className={clsx(
+						"px-4",
+						"py-2",
+						"text-right"
+					)}>#</th>
+					<th className={clsx(
+						"px-4",
+						"py-2"
+					)}>Page Title</th>
+					<th className={clsx(
+						"hidden",
+						"sm:table-cell",
+						"px-4",
+						"py-2"
+					)}>Status</th>
+					<th className={clsx(
+						"hidden",
+						"sm:table-cell",
+						"px-4",
+						"py-2",
+						"text-center",
+						"align-middle"
+					)}>
+						<Icon name="message" className={clsx(
+							"size-4",
+							"inline-block",
+							"translate-x-px"
+						)} />
+					</th>
+				</tr>
 
-				</ComicPageListItem>
-			}) : <>No pages exist</>}
-		</div>
+			</thead>
+			<tbody className={clsx(
+				"gap-2",
+			)}>
+				{pages && pages.length > 0 ? pages.map((page, index) => {
+					return <ComicPageListItem
+						key={index}
+						href={`${comicPath}/edit/pages/${page.comic_pagenum}`}
+						page={page}
+					>
+
+					</ComicPageListItem>
+				}) : <>No pages exist</>}
+			</tbody>
+		</table>
 	</>
 }
 
-const ComicPageListItem = ({
-	page,
-	...props
-}: {
-	page: Awaited<ReturnType<typeof getPages>>[number]
-} & ComponentPropsWithoutRef<typeof Link>) => {
-	return <Link
-		{...props}
-		className={clsx(
-			"flex",
-			"flex-wrap",
-			"md:grid",
-			"md:grid-cols-5",
-			"p-4",
-			"rounded",
-			// "border-2",
-			"border-neutral-200",
-			"bg-neutral-100",
-			"dark:bg-neutral-950",
-			props.className
-		)}
-	>
-		<div className={clsx(
-			// "basis-auto"
-			"w-1/4",
-		)}>{page.comic_pagenum}</div>
-
-		{/* <div className={clsx(
-			""
-		)}>{page.thumbnail?.filename_disk} </div> */}
-
-		<div className={clsx(
-			"grow",
-			"w-3/4",
-			"flex",
-			"flex-col",
-			// "basis-full",
-		)}>
-			<span className={clsx(
-				"font-bold"
-			)}>{page.title}</span>
-			<span className={clsx(
-				"italic"
-			)}>{page.subtitle}</span>
-		</div>
-
-		<div className={clsx(
-		)}>{page.status}</div>
-
-		<div className={clsx(
-			""
-		)}>{page.comments_count}</div>
-		<div className={clsx(
-			""
-		)}></div>
-
-	</Link>
-}
