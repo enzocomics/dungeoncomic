@@ -26,8 +26,11 @@ export const ComicPageListItem = ({
 		"hover:opacity-75",
 		props.className
 	)}
-	// onClick={() => href && router.push(href)}
+		onClick={() => href && router.push(href)}
 	>
+		<td>
+			<input type="checkbox" />
+		</td>
 		{/* <Link
             {...props}
             className={clsx(

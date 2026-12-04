@@ -115,11 +115,19 @@ export default async function EditComicListPagesUI({
 						"bg-neutral-200",
 						"dark:bg-neutral-800/50",
 					)}>
+						<th>
+							<input type="checkbox" />
+						</th>
+
 						<th className={clsx(
-							"px-4",
+							"px-2",
 							"py-2",
-							"text-right",
-						)}>#</th>
+							"text-center",
+							"align-middle"
+						)}>
+							<span>Page</span>
+							<Icon name="sortDown" className="size-4 inline-block -translate-y-1" />
+						</th>
 						<th className={clsx(
 							"px-4",
 							"py-2"
