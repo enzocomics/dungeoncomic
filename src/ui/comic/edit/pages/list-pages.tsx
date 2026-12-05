@@ -19,6 +19,9 @@ import { getPages } from "@/lib/directus/get-pages"
 import getComicPath from "@/ui/comic/functions/get-comic-path"
 import { ComicPageListItem } from "./client/comic-page-list-item"
 import { m } from "motion/react"
+import { Checkbox } from "@/components/input/checkbox"
+import { ComponentPropsWithoutRef } from "react"
+import { Badge } from "@/components/elements/badge"
 
 
 export default async function EditComicListPagesUI({
@@ -100,81 +103,249 @@ export default async function EditComicListPagesUI({
 				New Page
 			</ComicButton>
 		</PageTitleH1>
+
 		{pages && pages.length > 0 ?
-			<table className={clsx(
-				"w-full",
-				"border-separate",
-				"border-spacing-y-0.5",
-				"border-spacing-x-0.5",
-
+			<div className={clsx(
+				"bg-neutral-100",
+				"dark:bg-white/5",
+				"border-2",
+				"border-neutral-200",
+				"dark:border-white/10",
+				"p-px",
+				"rounded",
 			)}>
-				<thead>
-					<tr className={clsx(
-						"text-left",
-						"text-xs",
-						"bg-neutral-200",
-						"dark:bg-neutral-800/50",
-					)}>
-						<th>
-							<input type="checkbox" />
-						</th>
-
-						<th className={clsx(
-							"px-2",
-							"py-2",
-							"text-center",
-							"align-middle"
-						)}>
-							<span>Page</span>
-							<Icon name="sortDown" className="size-4 inline-block -translate-y-1" />
-						</th>
-						<th className={clsx(
-							"px-4",
-							"py-2"
-						)}>Page Title</th>
-						<th className={clsx(
-							"hidden",
-							"sm:table-cell",
-							"px-4",
-							"py-2"
-						)}>Status</th>
-						<th className={clsx(
-							"hidden",
-							"sm:table-cell",
-							"px-4",
-							"py-2",
-							"text-center",
-							"align-middle"
-						)}>
-							<Icon name="message" className={clsx(
-								"size-4",
-								"inline-block",
-								"translate-x-px"
-							)} />
-						</th>
-					</tr>
-
-				</thead>
-				<tbody className={clsx(
-					"gap-2",
+				<div className={clsx(
+					"table",
+					"border-collapse",
+					"w-full",
+					"font-platform-labels",
+					"text-sm",
 				)}>
-					{pages.map((page, index) => {
-						return <ComicPageListItem
-							key={index}
-							href={`${comicPath}/edit/pages/${page.comic_pagenum}`}
-							page={page}
-						>
+					<div className={clsx(
+						"table-header-group",
+						"font-semibold",
+						"bg-neutral-100",
+						"dark:bg-white/5",
+					)}>
+						<div className={clsx(
+							"table-row",
+						)}>
 
-						</ComicPageListItem>
-					})
-					}
-				</tbody>
-			</table>
+							<TableCell className={clsx(
+								// "w-12",
+								// "pr-0!"
+							)}>
+								<Checkbox />
+							</TableCell>
+
+							<TableCell className={clsx(
+								"w-12",
+								"text-center",
+								"text-xs",
+								"text-current/50",
+								"text-nowrap"
+							)}>
+								#
+							</TableCell>
+
+							<TableCell className={clsx(
+								"text-xs",
+								"text-current/50",
+							)}>
+								Title
+							</TableCell>
+
+							{/* <TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!"
+							)}>
+								Next Page(s)
+							</TableCell> */}
+
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
+								"text-center",
+								// "font-normal",
+								"text-xs",
+								"text-current/50",
+							)}>
+								Comments
+							</TableCell>
+
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
+								"text-xs",
+								"text-current/50",
+								"text-center"
+							)}>
+								Status
+							</TableCell>
+
+						</div>{/* eo Row */}
+					</div>{/* eo Header Group */}
+
+					{pages.map((page, index) => {
+						let badgeColor = "neutral"
+						switch (page.status) {
+							case "draft": { badgeColor = "neutral" } break
+							case "private": { badgeColor = "yellow" } break
+							case "scheduled": { badgeColor = "blue" } break
+							case "published": { badgeColor = "green" } break
+						}
+						return <Link href={`${comicPath}/edit/pages/${page.comic_pagenum}`} key={index}
+							className={clsx(
+								"w-full",
+								"table-row",
+								"bg-white",
+								"dark:bg-neutral-800",
+								// "border-y",
+
+								"border-t",
+								"border-neutral-200",
+								"dark:border-white/10",
+								"cursor-pointer",
+								"hover:bg-neutral-100/10",
+								"hover:transition-none",
+								// Transition
+								"transition-all",
+								"ease-in-out",
+								"duration-300",
+								// "has-data-checked:bg-platform-accent-300",
+								"-outline-offset-1",
+								"focus:outline-2",
+								"outline-platform-accent-500",
+								"rounded",
+								"has-data-checked:text-platform-accent-500",
+								"has-data-checked:bg-platform-accent-50",
+								"has-data-checked:hover:bg-platform-accent-100",
+								"dark:has-data-checked:text-platform-accent-300",
+								"dark:has-data-checked:bg-platform-accent-950",
+								"dark:has-data-checked:hover:bg-platform-accent-900"
+								// "has-data-checked:text-white",
+							)}>
+
+
+							<TableCell className={clsx(
+								"w-12",
+							)}>
+								<Checkbox className={clsx()} />
+							</TableCell>
+
+							<TableCell className={clsx(
+								"w-12",
+								"text-center"
+							)}>
+								{page.comic_pagenum}
+							</TableCell>
+
+							<TableCell className={clsx(
+								// "pl-0",
+							)}>
+								<span className={clsx(
+									"block",
+									"font-semibold",
+								)}>
+									{page.title}
+								</span>
+								<span className={clsx(
+									"block",
+									"pt-0.5",
+									"text-xs",
+									"text-current/50",
+									"italic"
+								)}>
+									{page.subtitle}
+								</span>
+								<div className={clsx(
+									"md:hidden",
+									"mt-1.5",
+									"flex",
+									"gap-x-1",
+								)}>
+
+									<Badge
+										color={badgeColor}
+										className={clsx(
+											"capitalize",
+										)}>
+										{page.status}
+									</Badge>
+
+									<Badge
+										color="neutral"
+										className={clsx(
+											"capitalize",
+										)}>
+										{page.comments_count} comments
+									</Badge>
+
+								</div>
+							</TableCell>
+
+							{/* <TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!"
+							)}>
+
+							</TableCell> */}
+
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
+
+								"text-xs",
+								"text-center",
+								"text-current/70"
+							)}>
+								<span>{page.comments_count}</span>
+								<span className="sr-only">comments</span>
+								<Icon name="message" className={clsx(
+									"inline-block",
+									"size-4",
+									"ml-1",
+									"-translate-y-0.5",
+									"text-current/40"
+								)} />
+							</TableCell>
+
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
+								"text-center"
+							)}>
+								<Badge
+									color={badgeColor}
+									className={clsx(
+										"capitalize",
+									)}>
+									{page.status}
+								</Badge>
+							</TableCell>
+
+						</Link>
+					})}
+				</div >
+			</div>
 			:
-			<>
-				No pages exist
-			</>
+			<>No Pages Exist</>
 		}
 	</>
 }
 
+const TableCell = (
+	props: ComponentPropsWithoutRef<"div">
+) => {
+	return <div
+		{...props}
+		className={clsx(
+			props.className,
+			"table-cell",
+			"align-middle",
+			"px-4",
+			"py-4",
+		)}>
+		{props.children}
+	</div>
+}
