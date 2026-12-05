@@ -52,6 +52,7 @@ export default async function RootLayout(props: LayoutProps<"/">) {
 				"min-w-xs",
 				"h-full",
 				"font-platform-copy",
+				"antialiased",
 				"relative",
 				"bg-fixed",
 				"bg-neutral-100",
