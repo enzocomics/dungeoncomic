@@ -26,8 +26,10 @@ import { Badge } from "@/components/elements/badge"
 
 export default async function EditComicListPagesUI({
 	comicID,
+	pagination
 }: {
 	comicID?: number
+	pagination?: number
 }) {
 	const settings = await getSettings()
 
@@ -45,12 +47,22 @@ export default async function EditComicListPagesUI({
 
 	const comicPath = comic ? await getComicPath(comic) : ""
 
+	const allPages = await getPages({
+		filter: {
+			comic: {
+				_eq: comicID
+			}
+		},
+	})
+
 	const pages = await getPages({
 		filter: {
 			comic: {
 				_eq: comicID
 			}
 		},
+		limit: 5,
+		page: pagination
 	})
 
 	return <>
@@ -388,6 +400,7 @@ export default async function EditComicListPagesUI({
 			:
 			<>No Pages Exist</>
 		}
+
 	</>
 }
 
