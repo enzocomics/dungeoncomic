@@ -1,16 +1,28 @@
 "use server"
-import { QueryFilter, readItems } from "@directus/sdk"
+import { QueryFilter, QuerySort, readItems } from "@directus/sdk"
 import { DirectusSchema, PagesCollection } from "./schema"
 import { publicClient } from "./clients"
 import { cacheTag } from "next/cache"
 
-export const getPages = async (
-	filter?: QueryFilter<DirectusSchema, PagesCollection>,
-) => {
+export const getPages = async ({
+	filter,
+	sort,
+	// Pagination
+	limit,
+	page,
+}: {
+	filter?: QueryFilter<DirectusSchema, PagesCollection>
+	sort?: QuerySort<DirectusSchema, PagesCollection>
+	limit?: number
+	page?: number
+}) => {
 	"use cache"
 	const request = await publicClient.request(
 		readItems("pages", {
 			filter: filter,
+			sort: sort,
+			limit: limit,
+			page: page,
 			fields: [
 				"comic",
 				"comic_pagenum",
