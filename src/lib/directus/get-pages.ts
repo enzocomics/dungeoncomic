@@ -5,12 +5,14 @@ import { publicClient } from "./clients"
 import { cacheTag } from "next/cache"
 
 export const getPages = async ({
+	comic,
 	filter,
 	sort,
 	// Pagination
 	limit,
 	page,
 }: {
+	comic?: string
 	filter?: QueryFilter<DirectusSchema, PagesCollection>
 	sort?: QuerySort<DirectusSchema, PagesCollection>
 	limit?: number
@@ -44,6 +46,8 @@ export const getPages = async ({
 			],
 		}),
 	)
-	cacheTag("pages")
+	if (comic && !page) cacheTag(`pages-${comic}`)
+	if (comic && page) cacheTag(`pages-${comic}-pagination-${page}`)
+
 	return request
 }
