@@ -46,9 +46,11 @@ export default async function EditComicListPagesUI({
 	const comicPath = comic ? await getComicPath(comic) : ""
 
 	const pages = await getPages({
-		comic: {
-			_eq: comicID
-		}
+		filter: {
+			comic: {
+				_eq: comicID
+			}
+		},
 	})
 
 	return <>
