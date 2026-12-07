@@ -9,6 +9,7 @@ const comicDashboardActions = ["edit", "create"] as const
 const comicDashboardPages = [
 	"content",
 	"options",
+	"page",
 	"pages",
 	"settings",
 	"theme",
@@ -232,10 +233,10 @@ export async function resolveRoute(
 
 			/**----------------------------------- */
 			// If the level 1 route is a dashboard action (edit or create) and the subroute is a number
-			// - `dungeoncomic.com/edit/pages/1`
+			// - `dungeoncomic.com/edit/page/1`
 			if (
 				isComicDashboardAction(level1) &&
-				level2 === "pages" &&
+				level2 === "page" &&
 				/^\d+$/.test(level3)
 			)
 				return {
@@ -378,11 +379,11 @@ export async function resolveRoute(
 			// and level 2 = edit,
 			// and level 3 is pages,
 			// and level 4 is a number
-			// - `dungeoncomic.com/comictitle/edit/pages/1`
+			// - `dungeoncomic.com/comictitle/edit/page/1`
 			if (
 				!/^\d+$/.test(level1) &&
 				level2 === "edit" &&
-				level3 === "pages" &&
+				level3 === "page" &&
 				/^\d+$/.test(level4)
 			) {
 				return {
@@ -557,14 +558,14 @@ export async function resolveRoute(
 			// If level 1 route is defined and not a number,
 			// and level 2 is also defined and not a number,
 			// and level 3 is "edit",
-			// and level 4 is "pages",
+			// and level 4 is "page",
 			// and level 5 is the page number
 			// - `dungeoncomic.com/d/tutorial/edit/1`
 			if (
 				!/^\d+$/.test(level1) &&
 				!/^\d+$/.test(level2) &&
 				level3 === "edit" &&
-				level4 === "pages" &&
+				level4 === "page" &&
 				// /^\d+$/.test(comicPageNumOrName) &&
 				/^\d+$/.test(level5)
 			) {

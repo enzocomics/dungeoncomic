@@ -210,7 +210,7 @@ export default async function EditComicListPagesUI({
 							case "scheduled": { badgeColor = "blue" } break
 							case "published": { badgeColor = "green" } break
 						}
-						return <Link href={`${comicPath}/edit/pages/${page.comic_pagenum}`} key={index}
+						return <Link href={`${comicPath}/edit/page/${page.comic_pagenum}`} key={index}
 							className={clsx(
 								"w-full",
 								"table-row",
