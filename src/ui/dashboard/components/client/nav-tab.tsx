@@ -29,7 +29,17 @@ export const ClientDashboardNavTab = ({
 	const isCurrent = pathname == props?.href
 		// Allow subpages
 		|| firstPathSegments(pathname, segments) === firstPathSegments(String(props?.href), segments)
-		// Allow create & edit to still be current TODO: Clean this up somehow
+		// TODO: this is super messy but currently works, please clean up somehow
+		// Allow page & pages to still be current
+		// i.e. `dungeoncomic.com/d/tutorial/edit/pages` or `dungeoncomic.com/d/tutorial/create/page`
+		|| (
+			(
+				lastPathSegment(pathname, 2) === "page"
+				|| lastPathSegment(pathname, 1) === "page"
+			)
+			&& lastPathSegment(String(props?.href), 1) === "pages"
+		)
+		// Allow create & edit to still be current 
 		|| (
 			lastPathSegment(pathname, 2) === "create"
 			&& lastPathSegment(String(props?.href), 2) === "edit"
