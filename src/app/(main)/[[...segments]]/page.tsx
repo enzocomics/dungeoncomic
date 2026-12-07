@@ -193,7 +193,7 @@ export async function MainPageContent({
 						</>
 					}
 				}
-			if (route.pageSlug === "create")
+			if (route.pageSlug === "create" && route.pageAction == "page")
 				return <>Create Comic Page UI Here</>
 			notFound()
 		}

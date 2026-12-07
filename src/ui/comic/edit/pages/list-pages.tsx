@@ -90,7 +90,7 @@ export default async function EditComicListPagesUI({
 			</div>
 
 			<ComicButton as="link"
-				href={`${comicPath}/create/pages`}
+				href={`${comicPath}/create/page`}
 				className={clsx(
 					"ml-auto",
 					"md:w-auto!",
