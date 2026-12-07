@@ -189,6 +189,7 @@ export async function MainPageContent({
 						return <>
 							<EditComicListPagesUI
 								comicID={comic.id}
+								pagination={route.pagination}
 							/>
 						</>
 					}

@@ -86,6 +86,7 @@ export type ResolvedRoute =
 			comicSlug: Awaited<ReturnType<typeof getComic>>["slug"]
 			pageSlug: ComicDashboardAction
 			pageAction: ComicDashboardPage
+			pagination?: number
 	  }
 	| {
 			type: "comic-single-page"
@@ -196,16 +197,23 @@ export async function resolveRoute(
 			// and level 2 is a valid dashboard page, and there is NO subroute
 			// - `dungeoncomic.com/edit/pages` or `dungeoncomic.com/create/pages`
 			if (
-				!/^\d+$/.test(level1) &&
-				isComicDashboardAction(level1) &&
-				isComicDashboardPage(level2) &&
-				!level3
+				(!/^\d+$/.test(level1) &&
+					isComicDashboardAction(level1) &&
+					isComicDashboardPage(level2) &&
+					!level3) ||
+				// OR if it's a dashboard page, and there IS a subroute, that is a number
+				(!/^\d+$/.test(level1) &&
+					isComicDashboardAction(level1) &&
+					isComicDashboardPage(level2) &&
+					/^\d+$/.test(level3) &&
+					!invalid)
 			)
 				return {
 					type: "comic-dashboard-page",
 					comicSlug: comic.slug,
 					pageSlug: level1,
 					pageAction: level2,
+					pagination: level3 ? Number(level3) : undefined,
 				}
 
 			/**----------------------------------- */
@@ -328,23 +336,31 @@ export async function resolveRoute(
 					comicSlug: comic.slug,
 				}
 
-			/**----------------------------------- */
+			/**--------------------------------
+			 * --- */
 			// If level 1 route is defined and not a number,
 			// and level 2 is the "edit" route,
 			// and level 3 is a valid comic dashboard page
 			// - `dungeoncomic.com/tutorial/edit/pages` or `dungeoncomic.com/tutorial/create/pages`
 
 			if (
-				!/^\d+$/.test(level1) &&
-				isComicDashboardAction(level2) &&
-				isComicDashboardPage(level3) &&
-				!level4
+				(!/^\d+$/.test(level1) &&
+					isComicDashboardAction(level2) &&
+					isComicDashboardPage(level3) &&
+					!level4) ||
+				// OR if it IS a dashboard page, with a pagination number
+				(!/^\d+$/.test(level1) &&
+					isComicDashboardAction(level2) &&
+					isComicDashboardPage(level3) &&
+					/^\d+$/.test(level4) &&
+					!invalid)
 			) {
 				return {
 					type: "comic-dashboard-page",
 					comicSlug: level1,
 					pageSlug: level2,
 					pageAction: level3,
+					pagination: level4 ? Number(level4) : undefined,
 				}
 			}
 
@@ -516,11 +532,18 @@ export async function resolveRoute(
 			// and there is NO subroute
 			// - `dungeoncomic.com/d/tutorial/edit/settings`
 			if (
-				!/^\d+$/.test(level1) &&
-				!/^\d+$/.test(level2) &&
-				isComicDashboardAction(level3) &&
-				isComicDashboardPage(level4) &&
-				!level5
+				(!/^\d+$/.test(level1) &&
+					!/^\d+$/.test(level2) &&
+					isComicDashboardAction(level3) &&
+					isComicDashboardPage(level4) &&
+					!level5) ||
+				// OR if it iS a dashboard page, with a pagination number subroute
+				(!/^\d+$/.test(level1) &&
+					!/^\d+$/.test(level2) &&
+					isComicDashboardAction(level3) &&
+					isComicDashboardPage(level4) &&
+					/^\d+$/.test(level5) &&
+					!invalid)
 			) {
 				return (
 					comic && {
@@ -529,6 +552,7 @@ export async function resolveRoute(
 						comicSlug: comic.slug,
 						pageSlug: level3,
 						pageAction: level4,
+						pagination: level5 ? Number(level5) : undefined,
 					}
 				)
 			}
