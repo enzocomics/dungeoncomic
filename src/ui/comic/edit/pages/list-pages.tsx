@@ -132,14 +132,20 @@ export default async function EditComicListPagesUI({
 						)}>
 
 							<TableCell className={clsx(
-								// "w-12",
+								"w-6",
+								"md:w-12",
 								// "pr-0!"
 							)}>
-								<Checkbox />
+								<Checkbox className={clsx(
+									"mx-auto",
+									"cursor-pointer"
+								)} />
 							</TableCell>
 
 							<TableCell className={clsx(
-								"w-12",
+								// "w-12",
+								"hidden!",
+								"md:table-cell!",
 								"text-center",
 								"text-xs",
 								"text-current/50",
@@ -165,6 +171,17 @@ export default async function EditComicListPagesUI({
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
+								"text-xs",
+								"text-current/50",
+								"text-center"
+							)}>
+								Status
+							</TableCell>
+
+
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
 								"text-center",
 								// "font-normal",
 								"text-xs",
@@ -173,14 +190,11 @@ export default async function EditComicListPagesUI({
 								Comments
 							</TableCell>
 
+
 							<TableCell className={clsx(
-								"hidden!",
-								"md:table-cell!",
-								"text-xs",
-								"text-current/50",
-								"text-center"
+
 							)}>
-								Status
+
 							</TableCell>
 
 						</div>{/* eo Row */}
@@ -228,14 +242,18 @@ export default async function EditComicListPagesUI({
 
 
 							<TableCell className={clsx(
-								"w-12",
+								// "md:w-12",
 							)}>
-								<Checkbox className={clsx()} />
+								<Checkbox className={clsx(
+									"mx-auto"
+								)} />
 							</TableCell>
 
 							<TableCell className={clsx(
-								"w-12",
-								"text-center"
+								// "w-12",
+								"text-center",
+								"hidden!",
+								"md:table-cell!",
 							)}>
 								{page.comic_pagenum}
 							</TableCell>
@@ -247,17 +265,33 @@ export default async function EditComicListPagesUI({
 									"block",
 									"font-semibold",
 								)}>
+									<span className={clsx(
+										"inline",
+										"mr-0.5",
+										"md:hidden",
+										"font-bold",
+										"text-current/50"
+									)}>{page.comic_pagenum}
+										<span className={clsx(
+											"ml-0.5",
+											"font-normal",
+											// "text-current/50"
+										)}>∙</span>
+									</span>
 									{page.title}
 								</span>
-								<span className={clsx(
-									"block",
-									"pt-0.5",
-									"text-xs",
-									"text-current/50",
-									"italic"
-								)}>
-									{page.subtitle}
-								</span>
+								{page.subtitle &&
+									<span className={clsx(
+										"block",
+										"pt-0.5",
+										"pb-0.5",
+										"text-xs",
+										"text-current/50",
+										"italic"
+									)}>
+										{page.subtitle}
+									</span>
+								}
 								<div className={clsx(
 									"md:hidden",
 									"mt-1.5",
@@ -278,7 +312,7 @@ export default async function EditComicListPagesUI({
 										className={clsx(
 											"capitalize",
 										)}>
-										{page.comments_count} comments
+										{page.comments_count} {page.comments_count == 1 ? `comment` : `comments`}
 									</Badge>
 
 								</div>
@@ -294,25 +328,6 @@ export default async function EditComicListPagesUI({
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
-
-								"text-xs",
-								"text-center",
-								"text-current/70"
-							)}>
-								<span>{page.comments_count}</span>
-								<span className="sr-only">comments</span>
-								<Icon name="message" className={clsx(
-									"inline-block",
-									"size-4",
-									"ml-1",
-									"-translate-y-0.5",
-									"text-current/40"
-								)} />
-							</TableCell>
-
-							<TableCell className={clsx(
-								"hidden!",
-								"md:table-cell!",
 								"text-center"
 							)}>
 								<Badge
@@ -323,7 +338,47 @@ export default async function EditComicListPagesUI({
 									{page.status}
 								</Badge>
 							</TableCell>
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
 
+								"text-xs",
+								"text-center",
+								"text-current/70"
+							)}>
+								<span>{page.comments_count}</span>
+								<span className="sr-only">{page.comments_count == 1 ? `comment` : `comments`}</span>
+								<Icon name="message" className={clsx(
+									"inline-block",
+									"size-4",
+									"ml-1",
+									"-translate-y-0.5",
+									"text-current/40"
+								)} />
+							</TableCell>
+
+
+							<TableCell className={clsx(
+							)}>
+								<div className={clsx(
+									"flex",
+									"flex-row",
+									"items-center",
+									"justify-center",
+									"rounded",
+									"font-semibold",
+									"text-xs",
+									"p-2",
+									"md:py-1",
+									"md:px-3",
+									"text-white",
+									"bg-platform-accent-500",
+									"whitespace-nowrap"
+								)}>
+									<Icon name="penToSquare" className={clsx("size-3", "mr-1")} />
+									<span>Edit</span>
+								</div>
+							</TableCell>
 						</Link>
 					})}
 				</div >
@@ -343,7 +398,7 @@ const TableCell = (
 			props.className,
 			"table-cell",
 			"align-middle",
-			"px-4",
+			"px-2",
 			"py-4",
 		)}>
 		{props.children}
