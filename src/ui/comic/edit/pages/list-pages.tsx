@@ -22,6 +22,8 @@ import { m } from "motion/react"
 import { Checkbox } from "@/components/input/checkbox"
 import { ComponentPropsWithoutRef } from "react"
 import { Badge } from "@/components/elements/badge"
+import { Pagination, PaginationButton } from "@/components/elements/pagination"
+import { notFound } from "next/navigation"
 
 
 export default async function EditComicListPagesUI({
@@ -47,6 +49,9 @@ export default async function EditComicListPagesUI({
 
 	const comicPath = comic ? await getComicPath(comic) : ""
 
+
+
+	const itemsPerPage = 2
 	const allPages = await getPages({
 		filter: {
 			comic: {
@@ -55,16 +60,21 @@ export default async function EditComicListPagesUI({
 		},
 	})
 
+	const maxPages = Math.ceil(allPages.length / itemsPerPage)
+
+	// console.log(allPages.length, itemsPerPage, maxPages)
+
 	const pages = await getPages({
 		filter: {
 			comic: {
 				_eq: comicID
 			}
 		},
-		limit: 5,
+		limit: itemsPerPage,
 		page: pagination
 	})
 
+	if (pagination && pagination > maxPages) notFound()
 	return <>
 		<PageTitleH1 className={clsx(
 			"flex",
@@ -400,7 +410,12 @@ export default async function EditComicListPagesUI({
 			:
 			<>No Pages Exist</>
 		}
-
+		<Pagination
+			items={allPages}
+			itemsPerPage={itemsPerPage}
+			page={pagination}
+			path={`${comicPath}/edit/pages`}
+		/>
 	</>
 }
 
