@@ -51,7 +51,7 @@ export default async function EditComicListPagesUI({
 
 
 
-	const itemsPerPage = 2
+	const itemsPerPage = 10
 	const allPages = await getPages({
 		filter: {
 			comic: {
@@ -210,16 +210,36 @@ export default async function EditComicListPagesUI({
 								// "font-normal",
 								"text-xs",
 								"text-current/50",
+								"w-16",
+							)}>
+								Views
+							</TableCell>
+
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
+								"text-center",
+								// "font-normal",
+								"text-xs",
+								"text-current/50",
+								"w-16",
+							)}>
+								Likes
+							</TableCell>
+
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
+								"text-center",
+								// "font-normal",
+								"text-xs",
+								"text-current/50",
+								"w-16",
 							)}>
 								Comments
 							</TableCell>
 
 
-							<TableCell className={clsx(
-
-							)}>
-
-							</TableCell>
 
 						</div>{/* eo Row */}
 					</div>{/* eo Header Group */}
@@ -362,6 +382,51 @@ export default async function EditComicListPagesUI({
 									{page.status}
 								</Badge>
 							</TableCell>
+
+
+							{/* TODO: VIEW COUNT */}
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
+
+								"text-xs",
+								"text-center",
+								"text-current/70",
+								"whitespace-nowrap"
+							)}>
+								<span>{Math.ceil(Math.random() * 1000)}</span>
+								{/* <span className="sr-only">{page.comments_count == 1 ? `comment` : `comments`}</span> */}
+								<Icon name="eye" className={clsx(
+									"inline-block",
+									"size-4",
+									"ml-1",
+									"-translate-y-0.5",
+									"text-current/40"
+								)} />
+							</TableCell>
+
+							{/* TODO: LIKE COUNT */}
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
+
+								"text-xs",
+								"text-center",
+								"text-current/70",
+								"whitespace-nowrap"
+							)}>
+								<span>{Math.ceil(Math.random() * 400)}</span>
+								{/* <span className="sr-only">{page.comments_count == 1 ? `comment` : `comments`}</span> */}
+								<Icon name="heart" className={clsx(
+									"inline-block",
+									"size-4",
+									"ml-1",
+									"-translate-y-0.5",
+									"text-current/40"
+								)} />
+							</TableCell>
+
+							{/* COMMENT COUNT */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -382,9 +447,13 @@ export default async function EditComicListPagesUI({
 							</TableCell>
 
 
-							<TableCell className={clsx(
-							)}>
-								<div className={clsx(
+
+
+
+							{/* <TableCell className={clsx(
+							)}> */}
+
+							{/* <div className={clsx(
 									"flex",
 									"flex-row",
 									"items-center",
@@ -401,8 +470,8 @@ export default async function EditComicListPagesUI({
 								)}>
 									<Icon name="penToSquare" className={clsx("size-3", "mr-1")} />
 									<span>Edit</span>
-								</div>
-							</TableCell>
+								</div> */}
+							{/* </TableCell> */}
 						</Link>
 					})}
 				</div >
