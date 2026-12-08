@@ -3,6 +3,15 @@ import clsx from "clsx"
 import Link from "next/link"
 import { ComponentPropsWithoutRef } from "react"
 
+/** ---
+ * Takes an array of items and creates page navigation UI
+ * 
+ * @param items - the array of items being paginated
+ * @param itemsPerPage - defaults to 5. This should match the query setting
+ * @param page - the current page number (obtained from the route/query param) 
+ * @param path - the base path of the route being paginated
+ * 
+ */
 export function Pagination({
 	items,
 	itemsPerPage = 5,
@@ -19,7 +28,7 @@ export function Pagination({
 	const totalItemsNum = items.length
 	const maxPagesNum = Math.ceil(totalItemsNum / itemsPerPage)
 	const firstItemNum = 1 + (((page ? page : 1) - 1) * itemsPerPage)
-	const lastItemNum = page == maxPagesNum ? totalItemsNum : firstItemNum + itemsPerPage - 1
+	const lastItemNum = (!page || page == maxPagesNum) ? totalItemsNum : firstItemNum + itemsPerPage - 1
 
 	// Creates a list of pages that collapses gaps of two or more pages into ellipses (...)
 	// But takes into the account the current page, and always shows adjacent ones
@@ -79,71 +88,79 @@ export function Pagination({
 		)
 	}
 
-	// If there are more than 10, 
-
-
-	return maxPagesNum > 1
-		? <div {...props}
-			className={clsx(
-				"mt-4",
-				"flex",
-				"gap-1",
-				"items-center",
-				"justify-between",
-			)}>
-
-			<span className={clsx(
-				"text-xs",
-				"hidden",
-				"sm:block",
-				"grow",
-			)}>Showing {firstItemNum} to {lastItemNum} of {totalItemsNum} results</span>
-			{/* Previous Page Button */}
-			<PaginationButton
-
-				// Disable the button when it's the first page
-				disable={!(page !== undefined && page > 1 && page <= maxPagesNum)}
-				href={`${path}/${(page !== undefined && page > 1) ? page - 1 : ""}`}
-				className={clsx()}
-			>
-				<Icon name="angleLeft" className={clsx("size-4", "mr-1")} />
-				<span>Previous</span>
-			</PaginationButton>
-
-			<div className={clsx(
-				"hidden",
-				"sm:flex",
-				"gap-1",
-			)}>
-				{pageItems.map((item, index) => {
-					return item === "..." ? <PaginationGap
-						key={index}>
-						...
-					</PaginationGap>
-						:
-						<PaginationLink
-							current={item === page}
-							key={index}
-							href={`${item}`}>
-							{item}
-						</PaginationLink>
-				}
-				)}
-			</div>
-			{/* Next Page Button */}
-			<PaginationButton
-				// Disable the button on the last page
-				disable={!(page !== maxPagesNum && maxPagesNum !== 1)}
-				href={`${path}/${(page ?? 1) + 1}`}
+	return <>
+		{/* 	Only display pagination if there is more than one page */}
+		{maxPagesNum > 1 &&
+			<div {...props}
 				className={clsx(
-					"justify-self-end"
-				)}
-			>
-				<span>Next</span>
-				<Icon name="angleRight" className={clsx("size-4", "ml-1")} />
-			</PaginationButton>
-		</div>
-		: null
+					"mt-4",
+					"flex",
+					"gap-1",
+					"items-center",
+					"justify-between",
+				)}>
+
+				<span className={clsx(
+					"text-xs",
+					"hidden",
+					"sm:block",
+					"grow",
+				)}>
+					Showing {firstItemNum} to {lastItemNum} of {totalItemsNum} {lastItemNum == 1 ? `item` : `items`}
+				</span>
+
+				{maxPagesNum > 1 &&
+					<>
+						{/* Previous Page Button */}
+						<PaginationButton
+							// Disable the button when it's the first page
+							disable={!(page !== undefined && page > 1 && page <= maxPagesNum)}
+							href={`${path}/${(page !== undefined && page > 1) ? page - 1 : ""}`}
+							className={clsx()}
+						>
+							<Icon name="angleLeft" className={clsx("size-4", "mr-1")} />
+							<span>Previous</span>
+						</PaginationButton>
+
+						{/* Page Numbers List */}
+						<div className={clsx(
+							"hidden",
+							"sm:flex",
+							"gap-1",
+						)}>
+							{pageItems.map((item, index) => {
+								return item === "..." ? <PaginationGap
+									key={index}>
+									...
+								</PaginationGap>
+									:
+									<PaginationLink
+										current={item === page}
+										key={index}
+										href={`${item}`}>
+										{item}
+									</PaginationLink>
+							}
+							)}
+						</div>
+
+						{/* Next Page Button */}
+						<PaginationButton
+							// Disable the button on the last page
+							disable={!(page !== maxPagesNum && maxPagesNum !== 1)}
+							href={`${path}/${(page ?? 1) + 1}`}
+							className={clsx(
+								"justify-self-end"
+							)}
+						>
+							<span>Next</span>
+							<Icon name="angleRight" className={clsx("size-4", "ml-1")} />
+						</PaginationButton>
+					</>
+				}
+			</div>
+		}
+	</>
 }
 
 export const PaginationButton = ({
