@@ -193,6 +193,21 @@ export async function resolveRoute(
 				}
 
 			/**----------------------------------- */
+			// If the level 1 route is a dashboard action (edit or create) and the subroute is a number
+			// - `dungeoncomic.com/edit/page/1`
+			if (
+				isComicDashboardAction(level1) &&
+				level2 === "page" &&
+				/^\d+$/.test(level3)
+			)
+				return {
+					type: "comic-single-page-action",
+					comicSlug: comic.slug,
+					pageNum: Number(level3),
+					pageAction: "edit",
+				}
+
+			/**----------------------------------- */
 			// If the level 1 route is NOT a number, and a comic Dashboard Action (edit, create)
 			// and level 2 is a valid dashboard page, and there is NO subroute
 			// - `dungeoncomic.com/edit/pages` or `dungeoncomic.com/create/pages`
@@ -238,21 +253,6 @@ export async function resolveRoute(
 					usernameSlug: level2,
 				}
 			}
-
-			/**----------------------------------- */
-			// If the level 1 route is a dashboard action (edit or create) and the subroute is a number
-			// - `dungeoncomic.com/edit/page/1`
-			if (
-				isComicDashboardAction(level1) &&
-				level2 === "page" &&
-				/^\d+$/.test(level3)
-			)
-				return {
-					type: "comic-single-page-action",
-					comicSlug: comic.slug,
-					pageNum: Number(level3),
-					pageAction: "edit",
-				}
 
 			/**----------------------------------- */
 			// All other cases-- return nothing (404)
@@ -336,6 +336,26 @@ export async function resolveRoute(
 					comicSlug: comic.slug,
 				}
 
+			/**----------------------------------- */
+			// If level 1 route is defined and not a number,
+			// and level 2 = edit,
+			// and level 3 is pages,
+			// and level 4 is a number
+			// - `dungeoncomic.com/comictitle/edit/page/1`
+			if (
+				!/^\d+$/.test(level1) &&
+				level2 === "edit" &&
+				level3 === "page" &&
+				/^\d+$/.test(level4)
+			) {
+				return {
+					type: "comic-single-page-action",
+					comicSlug: level1,
+					pageNum: Number(level4),
+					pageAction: "edit",
+				}
+			}
+
 			/**--------------------------------
 			 * --- */
 			// If level 1 route is defined and not a number,
@@ -387,26 +407,6 @@ export async function resolveRoute(
 					type: "platform-user-page",
 					postTypeSlug: level1,
 					usernameSlug: level2,
-				}
-			}
-
-			/**----------------------------------- */
-			// If level 1 route is defined and not a number,
-			// and level 2 = edit,
-			// and level 3 is pages,
-			// and level 4 is a number
-			// - `dungeoncomic.com/comictitle/edit/page/1`
-			if (
-				!/^\d+$/.test(level1) &&
-				level2 === "edit" &&
-				level3 === "page" &&
-				/^\d+$/.test(level4)
-			) {
-				return {
-					type: "comic-single-page-action",
-					comicSlug: level1,
-					pageNum: Number(level4),
-					pageAction: "edit",
 				}
 			}
 
@@ -527,6 +527,32 @@ export async function resolveRoute(
 			/**----------------------------------- */
 			// If level 1 route is defined and not a number,
 			// and level 2 is also defined and not a number,
+			// and level 3 is "edit",
+			// and level 4 is "page",
+			// and level 5 is the page number
+			// - `dungeoncomic.com/d/tutorial/edit/1`
+			if (
+				!/^\d+$/.test(level1) &&
+				!/^\d+$/.test(level2) &&
+				level3 === "edit" &&
+				level4 === "page" &&
+				// /^\d+$/.test(comicPageNumOrName) &&
+				/^\d+$/.test(level5)
+			) {
+				return (
+					comic && {
+						type: "comic-single-page-action",
+						postTypeSlug: level1,
+						comicSlug: comic.slug,
+						pageNum: Number(level5),
+						pageAction: level3,
+					}
+				)
+			}
+
+			/**----------------------------------- */
+			// If level 1 route is defined and not a number,
+			// and level 2 is also defined and not a number,
 			// and level 3 is the comic dashboard action (edit/create),
 			// and level 4 is a valid comic dashboard page: comic-dashboard-page
 			// and there is NO subroute
@@ -574,32 +600,6 @@ export async function resolveRoute(
 						postTypeSlug: level1,
 						comicSlug: comic.slug,
 						pageNum: Number(level3),
-					}
-				)
-			}
-
-			/**----------------------------------- */
-			// If level 1 route is defined and not a number,
-			// and level 2 is also defined and not a number,
-			// and level 3 is "edit",
-			// and level 4 is "page",
-			// and level 5 is the page number
-			// - `dungeoncomic.com/d/tutorial/edit/1`
-			if (
-				!/^\d+$/.test(level1) &&
-				!/^\d+$/.test(level2) &&
-				level3 === "edit" &&
-				level4 === "page" &&
-				// /^\d+$/.test(comicPageNumOrName) &&
-				/^\d+$/.test(level5)
-			) {
-				return (
-					comic && {
-						type: "comic-single-page-action",
-						postTypeSlug: level1,
-						comicSlug: comic.slug,
-						pageNum: Number(level5),
-						pageAction: level3,
 					}
 				)
 			}
