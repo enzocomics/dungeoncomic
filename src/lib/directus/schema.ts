@@ -17,6 +17,7 @@ export interface DirectusSchema {
 	pages: PagesCollection[]
 			plot_suggestions: PlotSuggestionsCollection[]
 			page_branches: PageBranchesCollection[]
+			page_likes: PageLikesCollection[]
 	comic_panels: ComicPanelsCollection[]
 			variables: VariablesCollection[]
 	comments: CommentsCollection[]
@@ -95,6 +96,8 @@ export interface PagesCollection {
 	date_created: "datetime"
 	user_updated: DirectusUser
 	date_updated: "datetime"
+	// Stats
+	likes: PageLikesCollection[]
 }
 
 export interface PlotSuggestionsCollection {
@@ -118,6 +121,12 @@ export interface PageBranchesCollection {
 	sort_next: number
 	pages_id: PagesCollection
 	linked_pages_id: PagesCollection
+}
+
+export interface PageLikesCollection {
+	id: number
+	pages_id: PagesCollection | number
+	directus_users_id: DirectusUser | string
 }
 
 /** ------------------------------------------------ **/
