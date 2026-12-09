@@ -29,6 +29,7 @@ export const getPages = async ({
 				"comic",
 				"comic_pagenum",
 				"status",
+				"date_published",
 				"title",
 				"subtitle",
 				"description",
