@@ -47,6 +47,7 @@ export const getPages = async ({
 				"date_created",
 				// Stats
 				"count(likes)",
+				"views",
 			],
 		}),
 	)

@@ -407,7 +407,7 @@ export default async function EditComicListPagesUI({
 								}
 							</TableCell>
 
-							{/* PAGE VIEW COUNT */}
+							{/* PAGE VIEWS COUNT */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -417,7 +417,7 @@ export default async function EditComicListPagesUI({
 								"text-current/70",
 								"whitespace-nowrap"
 							)}>
-								<span>{Math.ceil(Math.random() * 1000)}</span>
+								<span>{page.views}</span>
 								{/* <span className="sr-only">{page.comments_count == 1 ? `comment` : `comments`}</span> */}
 								<Icon name="eye" className={clsx(
 									"inline-block",

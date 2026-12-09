@@ -99,6 +99,7 @@ export interface PagesCollection {
 	date_updated: "datetime"
 	// Stats
 	likes: PageLikesCollection[]
+	views: number
 }
 
 export interface PlotSuggestionsCollection {
