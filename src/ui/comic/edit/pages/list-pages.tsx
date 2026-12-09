@@ -24,6 +24,7 @@ import { ComponentPropsWithoutRef } from "react"
 import { Badge } from "@/components/elements/badge"
 import { Pagination, PaginationButton } from "@/components/elements/pagination"
 import { notFound } from "next/navigation"
+import { Time } from "@/components/elements/time"
 
 
 export default async function EditComicListPagesUI({
@@ -394,9 +395,9 @@ export default async function EditComicListPagesUI({
 								"text-xs",
 								"text-center",
 								"text-current/70",
-								"whitespace-nowrap"
+								"whitespace-nowrap",
 							)}>
-								{page.date_created}
+								<Time time={page.date_created} />
 							</TableCell>
 
 							{/* TODO: VIEW COUNT */}
