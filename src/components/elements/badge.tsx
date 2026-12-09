@@ -8,11 +8,16 @@ export function Badge({
 	...props
 }: {
 	className?: string
-	color?: "neutral" | "red" | "green" | "blue" | string
+	color?: "neutral" | "red" | "green" | "blue" | "black" | string
 	// | TailwindColors
 } & ComponentPropsWithoutRef<"span">) {
 
 	let tailwindClasses = [
+		color == "black" && [
+			"bg-black",
+			"text-white",
+			"inset-ring-black",
+		],
 		color == "blue" && [
 			"bg-blue-50",
 			"text-blue-600",
@@ -68,7 +73,6 @@ export function Badge({
 			"text-xs",
 			"font-medium",
 			"inset-ring",
-
 		)}
 	>
 		{props.children}
