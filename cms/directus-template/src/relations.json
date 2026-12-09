@@ -986,5 +986,57 @@
       "sort_field": null,
       "one_deselect_action": "nullify"
     }
+  },
+  {
+    "collection": "page_likes",
+    "field": "directus_users_id",
+    "related_collection": "directus_users",
+    "schema": {
+      "constraint_name": "page_likes_directus_users_id_foreign",
+      "table": "page_likes",
+      "column": "directus_users_id",
+      "foreign_key_schema": "public",
+      "foreign_key_table": "directus_users",
+      "foreign_key_column": "id",
+      "on_update": "NO ACTION",
+      "on_delete": "SET NULL"
+    },
+    "meta": {
+      "many_collection": "page_likes",
+      "many_field": "directus_users_id",
+      "one_collection": "directus_users",
+      "one_field": "pages_liked",
+      "one_collection_field": null,
+      "one_allowed_collections": null,
+      "junction_field": "pages_id",
+      "sort_field": null,
+      "one_deselect_action": "nullify"
+    }
+  },
+  {
+    "collection": "page_likes",
+    "field": "pages_id",
+    "related_collection": "pages",
+    "schema": {
+      "constraint_name": "page_likes_pages_id_foreign",
+      "table": "page_likes",
+      "column": "pages_id",
+      "foreign_key_schema": "public",
+      "foreign_key_table": "pages",
+      "foreign_key_column": "id",
+      "on_update": "NO ACTION",
+      "on_delete": "SET NULL"
+    },
+    "meta": {
+      "many_collection": "page_likes",
+      "many_field": "pages_id",
+      "one_collection": "pages",
+      "one_field": "likes",
+      "one_collection_field": null,
+      "one_allowed_collections": null,
+      "junction_field": "directus_users_id",
+      "sort_field": null,
+      "one_deselect_action": "nullify"
+    }
   }
 ]
