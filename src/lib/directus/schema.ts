@@ -73,6 +73,7 @@ export interface PagesCollection {
 	comic: ComicsCollection | number
 	comic_pagenum: number
 	status: "published" | "scheduled" | "draft" | "private"
+	date_published: "datetime"
 	title: string
 	subtitle: string | null
 	description: string | null
