@@ -211,7 +211,7 @@ export default async function EditComicListPagesUI({
 								"text-xs",
 								"text-current/50",
 							)}>
-								Date
+								Published
 							</TableCell>
 
 
@@ -397,7 +397,13 @@ export default async function EditComicListPagesUI({
 								"text-current/70",
 								"whitespace-nowrap",
 							)}>
-								<Time time={page.date_created} />
+								{page.date_published &&
+									<Time time={page.date_published} />
+								}
+								{/* Fall back to create date if there is no publish date */}
+								{!page.date_published && page.status === "published" &&
+									<Time time={page.date_created} />
+								}
 							</TableCell>
 
 							{/* TODO: VIEW COUNT */}
