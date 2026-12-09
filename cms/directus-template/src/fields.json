@@ -3386,7 +3386,7 @@
       "display_options": null,
       "readonly": false,
       "hidden": false,
-      "sort": 4,
+      "sort": 3,
       "width": "half",
       "translations": null,
       "note": "The title of this page.",
@@ -3483,7 +3483,7 @@
       "display_options": null,
       "readonly": false,
       "hidden": false,
-      "sort": 7,
+      "sort": 6,
       "width": "half",
       "translations": null,
       "note": "(Optional) A short, 1-2 sentence summary about this page that shows up on the summary when its link is shared.",
@@ -3539,7 +3539,7 @@
       "display_options": null,
       "readonly": false,
       "hidden": false,
-      "sort": 6,
+      "sort": 5,
       "width": "half",
       "translations": null,
       "note": "(Optional) The thumbnail image that appears when a link to this page is shared. By default, the first comic panel image is shown (if it exists). Otherwise, this will override it.",
@@ -3727,7 +3727,7 @@
       "display_options": null,
       "readonly": false,
       "hidden": false,
-      "sort": 5,
+      "sort": 4,
       "width": "half",
       "translations": null,
       "note": null,
@@ -3792,13 +3792,13 @@
       "display_options": null,
       "readonly": false,
       "hidden": false,
-      "sort": 3,
-      "width": "full",
+      "sort": 1,
+      "width": "half",
       "translations": null,
       "note": null,
       "conditions": null,
       "required": false,
-      "group": "details",
+      "group": "visibility",
       "validation": null,
       "validation_message": null,
       "searchable": true
@@ -3893,6 +3893,52 @@
       "conditions": null,
       "required": false,
       "group": "stats",
+      "validation": null,
+      "validation_message": null,
+      "searchable": true
+    }
+  },
+  {
+    "collection": "pages",
+    "field": "date_published",
+    "type": "dateTime",
+    "schema": {
+      "name": "date_published",
+      "table": "pages",
+      "data_type": "timestamp without time zone",
+      "default_value": null,
+      "generation_expression": null,
+      "max_length": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "is_generated": false,
+      "is_nullable": true,
+      "is_unique": false,
+      "is_indexed": false,
+      "is_primary_key": false,
+      "has_auto_increment": false,
+      "foreign_key_schema": null,
+      "foreign_key_table": null,
+      "foreign_key_column": null,
+      "comment": null
+    },
+    "meta": {
+      "collection": "pages",
+      "field": "date_published",
+      "special": null,
+      "interface": "datetime",
+      "options": null,
+      "display": null,
+      "display_options": null,
+      "readonly": false,
+      "hidden": false,
+      "sort": 2,
+      "width": "half",
+      "translations": null,
+      "note": null,
+      "conditions": null,
+      "required": false,
+      "group": "visibility",
       "validation": null,
       "validation_message": null,
       "searchable": true
@@ -7655,6 +7701,40 @@
   },
   {
     "collection": "pages",
+    "field": "routing",
+    "type": "alias",
+    "schema": null,
+    "meta": {
+      "collection": "pages",
+      "field": "routing",
+      "special": [
+        "alias",
+        "no-data",
+        "group"
+      ],
+      "interface": "group-detail",
+      "options": {
+        "headerIcon": "menu_open",
+        "headerColor": "#7C7C67"
+      },
+      "display": null,
+      "display_options": null,
+      "readonly": false,
+      "hidden": false,
+      "sort": 8,
+      "width": "full",
+      "translations": null,
+      "note": null,
+      "conditions": null,
+      "required": false,
+      "group": null,
+      "validation": null,
+      "validation_message": null,
+      "searchable": true
+    }
+  },
+  {
+    "collection": "pages",
     "field": "details",
     "type": "alias",
     "schema": null,
@@ -7689,6 +7769,37 @@
   },
   {
     "collection": "pages",
+    "field": "meta",
+    "type": "alias",
+    "schema": null,
+    "meta": {
+      "collection": "pages",
+      "field": "meta",
+      "special": [
+        "alias",
+        "no-data",
+        "group"
+      ],
+      "interface": "group-raw",
+      "options": null,
+      "display": null,
+      "display_options": null,
+      "readonly": false,
+      "hidden": false,
+      "sort": 10,
+      "width": "full",
+      "translations": null,
+      "note": null,
+      "conditions": null,
+      "required": false,
+      "group": null,
+      "validation": null,
+      "validation_message": null,
+      "searchable": true
+    }
+  },
+  {
+    "collection": "pages",
     "field": "feedback",
     "type": "alias",
     "schema": null,
@@ -7706,41 +7817,7 @@
       "display_options": null,
       "readonly": false,
       "hidden": false,
-      "sort": 4,
-      "width": "full",
-      "translations": null,
-      "note": null,
-      "conditions": null,
-      "required": false,
-      "group": null,
-      "validation": null,
-      "validation_message": null,
-      "searchable": true
-    }
-  },
-  {
-    "collection": "pages",
-    "field": "routing",
-    "type": "alias",
-    "schema": null,
-    "meta": {
-      "collection": "pages",
-      "field": "routing",
-      "special": [
-        "alias",
-        "no-data",
-        "group"
-      ],
-      "interface": "group-detail",
-      "options": {
-        "headerIcon": "menu_open",
-        "headerColor": "#7C7C67"
-      },
-      "display": null,
-      "display_options": null,
-      "readonly": false,
-      "hidden": false,
-      "sort": 5,
+      "sort": 7,
       "width": "full",
       "translations": null,
       "note": null,
@@ -7772,37 +7849,6 @@
       "readonly": false,
       "hidden": false,
       "sort": 1,
-      "width": "full",
-      "translations": null,
-      "note": null,
-      "conditions": null,
-      "required": false,
-      "group": null,
-      "validation": null,
-      "validation_message": null,
-      "searchable": true
-    }
-  },
-  {
-    "collection": "pages",
-    "field": "meta",
-    "type": "alias",
-    "schema": null,
-    "meta": {
-      "collection": "pages",
-      "field": "meta",
-      "special": [
-        "alias",
-        "no-data",
-        "group"
-      ],
-      "interface": "group-raw",
-      "options": null,
-      "display": null,
-      "display_options": null,
-      "readonly": false,
-      "hidden": false,
-      "sort": 7,
       "width": "full",
       "translations": null,
       "note": null,
@@ -7896,7 +7942,7 @@
       "display_options": null,
       "readonly": false,
       "hidden": false,
-      "sort": 6,
+      "sort": 9,
       "width": "full",
       "translations": null,
       "note": null,
@@ -8008,6 +8054,41 @@
     }
   },
   {
+    "collection": "pages",
+    "field": "header-hjls40",
+    "type": "alias",
+    "schema": null,
+    "meta": {
+      "collection": "pages",
+      "field": "header-hjls40",
+      "special": [
+        "alias",
+        "no-data"
+      ],
+      "interface": "header",
+      "options": {
+        "title": "COMIC PAGE",
+        "color": "#7C7C67",
+        "icon": "post_add",
+        "subtitle": "{{comic}}"
+      },
+      "display": null,
+      "display_options": null,
+      "readonly": false,
+      "hidden": false,
+      "sort": 1,
+      "width": "full",
+      "translations": null,
+      "note": null,
+      "conditions": null,
+      "required": false,
+      "group": null,
+      "validation": null,
+      "validation_message": null,
+      "searchable": true
+    }
+  },
+  {
     "collection": "directus_users",
     "field": "profile",
     "type": "alias",
@@ -8071,28 +8152,24 @@
   },
   {
     "collection": "pages",
-    "field": "header-hjls40",
+    "field": "visibility",
     "type": "alias",
     "schema": null,
     "meta": {
       "collection": "pages",
-      "field": "header-hjls40",
+      "field": "visibility",
       "special": [
         "alias",
-        "no-data"
+        "no-data",
+        "group"
       ],
-      "interface": "header",
-      "options": {
-        "title": "COMIC PAGE",
-        "color": "#7C7C67",
-        "icon": "post_add",
-        "subtitle": "{{comic}}"
-      },
+      "interface": "group-detail",
+      "options": null,
       "display": null,
       "display_options": null,
       "readonly": false,
       "hidden": false,
-      "sort": 1,
+      "sort": 4,
       "width": "full",
       "translations": null,
       "note": null,
@@ -8446,40 +8523,6 @@
     }
   },
   {
-    "collection": "pages",
-    "field": "content",
-    "type": "alias",
-    "schema": null,
-    "meta": {
-      "collection": "pages",
-      "field": "content",
-      "special": [
-        "alias",
-        "no-data",
-        "group"
-      ],
-      "interface": "group-raw",
-      "options": {
-        "headerColor": "#7C7C67",
-        "headerIcon": "content_copy"
-      },
-      "display": null,
-      "display_options": null,
-      "readonly": false,
-      "hidden": false,
-      "sort": 3,
-      "width": "full",
-      "translations": null,
-      "note": null,
-      "conditions": null,
-      "required": false,
-      "group": null,
-      "validation": null,
-      "validation_message": null,
-      "searchable": true
-    }
-  },
-  {
     "collection": "settings",
     "field": "user_post_type",
     "type": "alias",
@@ -8511,6 +8554,40 @@
     }
   },
   {
+    "collection": "pages",
+    "field": "content",
+    "type": "alias",
+    "schema": null,
+    "meta": {
+      "collection": "pages",
+      "field": "content",
+      "special": [
+        "alias",
+        "no-data",
+        "group"
+      ],
+      "interface": "group-detail",
+      "options": {
+        "headerColor": null,
+        "headerIcon": null
+      },
+      "display": null,
+      "display_options": null,
+      "readonly": false,
+      "hidden": false,
+      "sort": 6,
+      "width": "full",
+      "translations": null,
+      "note": null,
+      "conditions": null,
+      "required": false,
+      "group": null,
+      "validation": null,
+      "validation_message": null,
+      "searchable": true
+    }
+  },
+  {
     "collection": "settings",
     "field": "tabs-byegu9",
     "type": "alias",
@@ -8536,6 +8613,66 @@
       "conditions": null,
       "required": false,
       "group": "post_types",
+      "validation": null,
+      "validation_message": null,
+      "searchable": true
+    }
+  },
+  {
+    "collection": "pages",
+    "field": "divider-0o4vd1",
+    "type": "alias",
+    "schema": null,
+    "meta": {
+      "collection": "pages",
+      "field": "divider-0o4vd1",
+      "special": [
+        "alias",
+        "no-data"
+      ],
+      "interface": "presentation-divider",
+      "options": null,
+      "display": null,
+      "display_options": null,
+      "readonly": false,
+      "hidden": false,
+      "sort": 3,
+      "width": "full",
+      "translations": null,
+      "note": null,
+      "conditions": null,
+      "required": false,
+      "group": null,
+      "validation": null,
+      "validation_message": null,
+      "searchable": true
+    }
+  },
+  {
+    "collection": "pages",
+    "field": "divider-ds24dr",
+    "type": "alias",
+    "schema": null,
+    "meta": {
+      "collection": "pages",
+      "field": "divider-ds24dr",
+      "special": [
+        "alias",
+        "no-data"
+      ],
+      "interface": "presentation-divider",
+      "options": null,
+      "display": null,
+      "display_options": null,
+      "readonly": false,
+      "hidden": false,
+      "sort": 5,
+      "width": "full",
+      "translations": null,
+      "note": null,
+      "conditions": null,
+      "required": false,
+      "group": null,
       "validation": null,
       "validation_message": null,
       "searchable": true
