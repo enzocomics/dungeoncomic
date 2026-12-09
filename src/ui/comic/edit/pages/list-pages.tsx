@@ -156,6 +156,7 @@ export default async function EditComicListPagesUI({
 							"table-row",
 						)}>
 
+							{/* CHECKBOXES HEADER */}
 							<TableCell className={clsx(
 								"w-6",
 								"md:w-12",
@@ -167,6 +168,7 @@ export default async function EditComicListPagesUI({
 								)} />
 							</TableCell>
 
+							{/* COMIC PAGE NUMBER HEADER */}
 							<TableCell className={clsx(
 								// "w-12",
 								"hidden!",
@@ -179,6 +181,7 @@ export default async function EditComicListPagesUI({
 								#
 							</TableCell>
 
+							{/* COMIC PAGE TITLE HEADER */}
 							<TableCell className={clsx(
 								"text-xs",
 								"text-current/50",
@@ -186,13 +189,7 @@ export default async function EditComicListPagesUI({
 								Title
 							</TableCell>
 
-							{/* <TableCell className={clsx(
-								"hidden!",
-								"md:table-cell!"
-							)}>
-								Next Page(s)
-							</TableCell> */}
-
+							{/* COMIC PAGE STATUS HEADER */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -203,6 +200,7 @@ export default async function EditComicListPagesUI({
 								Status
 							</TableCell>
 
+							{/* COMIC PAGE PUBLISHED DATE HEADER */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -214,7 +212,7 @@ export default async function EditComicListPagesUI({
 								Published
 							</TableCell>
 
-
+							{/* COMIC PAGE VIEWS HEADER */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -227,6 +225,7 @@ export default async function EditComicListPagesUI({
 								Views
 							</TableCell>
 
+							{/* COMIC PAGE LIKES HEADER */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -239,6 +238,7 @@ export default async function EditComicListPagesUI({
 								Likes
 							</TableCell>
 
+							{/* COMIC PAGE COMMENTS HEADER */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -250,8 +250,6 @@ export default async function EditComicListPagesUI({
 							)}>
 								Comments
 							</TableCell>
-
-
 
 						</div>{/* eo Row */}
 					</div>{/* eo Header Group */}
@@ -305,6 +303,7 @@ export default async function EditComicListPagesUI({
 								)} />
 							</TableCell>
 
+							{/* COMIC PAGE NUMBER */}
 							<TableCell className={clsx(
 								// "w-12",
 								"text-center",
@@ -314,6 +313,7 @@ export default async function EditComicListPagesUI({
 								{page.comic_pagenum}
 							</TableCell>
 
+							{/* COMIC PAGE TITLE */}
 							<TableCell className={clsx(
 								// "pl-0",
 							)}>
@@ -374,7 +374,7 @@ export default async function EditComicListPagesUI({
 								</div>
 							</TableCell>
 
-
+							{/* COMIC PAGE STATUS */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -389,6 +389,7 @@ export default async function EditComicListPagesUI({
 								</Badge>
 							</TableCell>
 
+							{/* PAGE DATE PUBLISHED */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -406,7 +407,7 @@ export default async function EditComicListPagesUI({
 								}
 							</TableCell>
 
-							{/* TODO: VIEW COUNT */}
+							{/* PAGE VIEW COUNT */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -427,7 +428,7 @@ export default async function EditComicListPagesUI({
 								)} />
 							</TableCell>
 
-							{/* TODO: LIKE COUNT */}
+							{/* PAGE LIKE COUNT */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -438,7 +439,6 @@ export default async function EditComicListPagesUI({
 								"whitespace-nowrap"
 							)}>
 								<span>{page.likes_count}</span>
-								{/* <span className="sr-only">{page.comments_count == 1 ? `comment` : `comments`}</span> */}
 								<Icon name="heart" className={clsx(
 									"inline-block",
 									"size-4",
@@ -448,7 +448,7 @@ export default async function EditComicListPagesUI({
 								)} />
 							</TableCell>
 
-							{/* COMMENT COUNT */}
+							{/* PAGE COMMENT COUNT */}
 							<TableCell className={clsx(
 								"hidden!",
 								"md:table-cell!",
@@ -468,32 +468,6 @@ export default async function EditComicListPagesUI({
 								)} />
 							</TableCell>
 
-
-
-
-
-							{/* <TableCell className={clsx(
-							)}> */}
-
-							{/* <div className={clsx(
-									"flex",
-									"flex-row",
-									"items-center",
-									"justify-center",
-									"rounded",
-									"font-semibold",
-									"text-xs",
-									"p-2",
-									"md:py-1",
-									"md:px-3",
-									"text-white",
-									"bg-platform-accent-500",
-									"whitespace-nowrap"
-								)}>
-									<Icon name="penToSquare" className={clsx("size-3", "mr-1")} />
-									<span>Edit</span>
-								</div> */}
-							{/* </TableCell> */}
 						</Link>
 					})}
 				</div >
