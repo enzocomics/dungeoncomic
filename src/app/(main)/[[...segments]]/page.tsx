@@ -274,14 +274,16 @@ export async function generateMetadata({
 		case "comic-landing-page": {
 			return await comicMetadata(route.comicSlug)
 		}
+		case "comic-dashboard-page":
+		case "comic-dashboard-action":
+		case "comic-single-page-action": {
+			return await comicMetadata(route.comicSlug)
+		}
 		case "comic-named-page": {
-			return {}
+			return await comicMetadata(route.comicSlug)
 		}
 		case "comic-single-page": {
 			return await comicPageMetadata(route.comicSlug, route.pageNum)
-		}
-		case "comic-single-page-action": {
-			return {}
 		}
 		// 404
 		default: {
