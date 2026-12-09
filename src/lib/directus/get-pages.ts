@@ -43,6 +43,7 @@ export const getPages = async ({
 					],
 				},
 				"count(comments)",
+				"date_created",
 			],
 		}),
 	)

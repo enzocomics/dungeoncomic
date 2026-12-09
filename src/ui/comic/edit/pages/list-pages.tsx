@@ -202,6 +202,17 @@ export default async function EditComicListPagesUI({
 								Status
 							</TableCell>
 
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
+								"text-center",
+								// "font-normal",
+								"text-xs",
+								"text-current/50",
+							)}>
+								Date
+							</TableCell>
+
 
 							<TableCell className={clsx(
 								"hidden!",
@@ -210,7 +221,7 @@ export default async function EditComicListPagesUI({
 								// "font-normal",
 								"text-xs",
 								"text-current/50",
-								"w-16",
+								"w-12",
 							)}>
 								Views
 							</TableCell>
@@ -222,7 +233,7 @@ export default async function EditComicListPagesUI({
 								// "font-normal",
 								"text-xs",
 								"text-current/50",
-								"w-16",
+								"w-12",
 							)}>
 								Likes
 							</TableCell>
@@ -234,7 +245,7 @@ export default async function EditComicListPagesUI({
 								// "font-normal",
 								"text-xs",
 								"text-current/50",
-								"w-16",
+								"w-12",
 							)}>
 								Comments
 							</TableCell>
@@ -362,12 +373,6 @@ export default async function EditComicListPagesUI({
 								</div>
 							</TableCell>
 
-							{/* <TableCell className={clsx(
-								"hidden!",
-								"md:table-cell!"
-							)}>
-
-							</TableCell> */}
 
 							<TableCell className={clsx(
 								"hidden!",
@@ -383,6 +388,16 @@ export default async function EditComicListPagesUI({
 								</Badge>
 							</TableCell>
 
+							<TableCell className={clsx(
+								"hidden!",
+								"md:table-cell!",
+								"text-xs",
+								"text-center",
+								"text-current/70",
+								"whitespace-nowrap"
+							)}>
+								{page.date_created}
+							</TableCell>
 
 							{/* TODO: VIEW COUNT */}
 							<TableCell className={clsx(
