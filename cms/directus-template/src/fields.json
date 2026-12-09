@@ -2382,7 +2382,9 @@
       "field": "username",
       "special": null,
       "interface": "input",
-      "options": null,
+      "options": {
+        "softLength": 24
+      },
       "display": null,
       "display_options": null,
       "readonly": false,

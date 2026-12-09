@@ -3057,7 +3057,9 @@
         "hidden": false,
         "interface": "input",
         "note": null,
-        "options": null,
+        "options": {
+          "softLength": 24
+        },
         "readonly": false,
         "required": false,
         "searchable": true,
