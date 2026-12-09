@@ -430,7 +430,7 @@ export default async function EditComicListPagesUI({
 								"text-current/70",
 								"whitespace-nowrap"
 							)}>
-								<span>{Math.ceil(Math.random() * 400)}</span>
+								<span>{page.likes_count}</span>
 								{/* <span className="sr-only">{page.comments_count == 1 ? `comment` : `comments`}</span> */}
 								<Icon name="heart" className={clsx(
 									"inline-block",
