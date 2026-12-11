@@ -5,6 +5,7 @@ import { useState } from "react"
 
 export function Checkbox({
 	className,
+	onChange,
 	...props
 }: {
 	className?: string
@@ -15,7 +16,12 @@ export function Checkbox({
 		data-slot="control"
 		{...props}
 		checked={enabled}
-		onChange={setEnabled}
+		// onChange={setEnabled}
+		onChange={(e) => {
+			// Toggle current state
+			setEnabled(current => !current)
+			onChange?.(e)
+		}}
 		className={clsx(
 			className,
 			"group",
