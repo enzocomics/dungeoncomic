@@ -1,21 +1,26 @@
 "use client"
 import * as Headless from '@headlessui/react'
 import clsx from 'clsx'
-import { useState } from "react"
+import { RefObject, useState } from "react"
 
 export function Checkbox({
 	className,
+	checked,
 	onChange,
+	ref,
 	...props
 }: {
 	className?: string
+	ref?: RefObject<null>
 }
 	& Omit<Headless.CheckboxProps, "as" | "className">) {
 	const [enabled, setEnabled] = useState(false)
 	return <Headless.Checkbox
 		data-slot="control"
 		{...props}
-		checked={enabled}
+		ref={ref}
+		checked={checked || enabled}
+		// defaultValue={enabled}
 		// onChange={setEnabled}
 		onChange={(e) => {
 			// Toggle current state
