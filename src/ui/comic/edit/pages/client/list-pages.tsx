@@ -185,6 +185,7 @@ export default function ClientListPages({
 					}
 					return <Link href={`${path}/edit/page/${page.comic_pagenum}`} key={index}
 						className={clsx(
+							"group",
 							"w-full",
 							"table-row",
 							"bg-white",
@@ -291,6 +292,7 @@ export default function ClientListPages({
 									color={badgeColor}
 									className={clsx(
 										"capitalize",
+										"group-has-data-checked:grayscale"
 									)}>
 									{page.status}
 								</Badge>
@@ -299,6 +301,7 @@ export default function ClientListPages({
 									color="neutral"
 									className={clsx(
 										"capitalize",
+										"group-has-data-checked:grayscale"
 									)}>
 									{page.comments_count} {page.comments_count == 1 ? `comment` : `comments`}
 								</Badge>
@@ -316,6 +319,7 @@ export default function ClientListPages({
 								color={badgeColor}
 								className={clsx(
 									"capitalize",
+									"group-has-data-checked:grayscale"
 								)}>
 								{page.status}
 							</Badge>
