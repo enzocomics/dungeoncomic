@@ -26,6 +26,7 @@ import { notFound } from "next/navigation"
 import { Time } from "@/components/elements/time"
 import { Table, TableCell, TableHeaderGroup, TableRow, TableWrapper } from "@/components/elements/table"
 import { useLayoutEffect, useRef, useState } from "react"
+import ComicPageThumbnail from "@/components/comic-page-thumbnail"
 
 export default function ClientListPages({
 	pages,
@@ -98,6 +99,20 @@ export default function ClientListPages({
 							"text-nowrap"
 						)}>
 							#
+						</TableCell>
+
+
+						{/* COMIC THUMBNAIL HEADER */}
+						<TableCell className={clsx(
+							// "w-12",
+							"hidden!",
+							"md:table-cell!",
+							"text-center",
+							"text-xs",
+							"text-current/50",
+							"text-nowrap",
+						)}>
+
 						</TableCell>
 
 						{/* COMIC PAGE TITLE HEADER */}
@@ -246,10 +261,33 @@ export default function ClientListPages({
 							{page.comic_pagenum}
 						</TableCell>
 
+
+						{/* COMIC THUMBNAIL */}
+						<TableCell className={clsx(
+							// "w-12",
+							"text-center",
+							"hidden!",
+							"md:table-cell!",
+							"align-middle",
+							"px-1.5!",
+							"py-1.5!",
+							"w-14",
+						)}>
+							<ComicPageThumbnail page={page}
+								className={clsx(
+									"w-14",
+									"group-has-data-checked:grayscale"
+								)}
+							/>
+						</TableCell>
+
+
 						{/* COMIC PAGE TITLE */}
 						<TableCell className={clsx(
 							// "pl-0",
 						)}>
+
+
 							<span className={clsx(
 								"block",
 								"font-semibold",
