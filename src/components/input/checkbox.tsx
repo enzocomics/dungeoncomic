@@ -6,6 +6,7 @@ import { RefObject, useState } from "react"
 export function Checkbox({
 	className,
 	checked,
+	indeterminate,
 	onChange,
 	ref,
 	...props
@@ -14,17 +15,18 @@ export function Checkbox({
 	ref?: RefObject<null>
 }
 	& Omit<Headless.CheckboxProps, "as" | "className">) {
-	const [enabled, setEnabled] = useState(false)
+	// const [enabled, setEnabled] = useState(false)
 	return <Headless.Checkbox
 		data-slot="control"
 		{...props}
 		ref={ref}
-		checked={checked || enabled}
+		indeterminate={indeterminate}
+		checked={checked}
 		// defaultValue={enabled}
 		// onChange={setEnabled}
 		onChange={(e) => {
 			// Toggle current state
-			setEnabled(current => !current)
+			// setEnabled(current => !current)
 			onChange?.(e)
 		}}
 		className={clsx(
@@ -40,6 +42,7 @@ export function Checkbox({
 			"dark:bg-white/5",
 			"data-checked:border-platform-accent-500",
 			"data-checked:bg-platform-accent-500",
+			"data-indeterminate:bg-platform-accent-500",
 		)}
 
 	>
