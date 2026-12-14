@@ -104,10 +104,21 @@ export function Pagination({
 					"text-xs",
 					"hidden",
 					"sm:block",
-					"grow",
+					// "grow",
 				)}>
 					Showing {firstItemNum} to {lastItemNum} of {totalItemsNum} {lastItemNum == 1 ? `item` : `items`}
 				</span>
+
+				{/* Optional children block */}
+				<div className={clsx(
+					"hidden",
+					"sm:block",
+					"ml-2",
+					"text-xs",
+					"grow",
+				)}>
+					{props.children}
+				</div>
 
 				{maxPagesNum > 1 &&
 					<>
@@ -142,6 +153,15 @@ export function Pagination({
 									</PaginationLink>
 							}
 							)}
+						</div>
+
+						{/* Optional children block */}
+						<div className={clsx(
+							"block",
+							"sm:hidden",
+							"text-xs",
+						)}>
+							{props.children}
 						</div>
 
 						{/* Next Page Button */}
