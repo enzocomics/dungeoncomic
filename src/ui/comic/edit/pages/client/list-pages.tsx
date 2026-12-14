@@ -15,7 +15,7 @@ import { getFieldDescriptions, ListFieldsField, SettingsSection } from "@/ui/das
 import DashboardForm, { type CollectionDataAction } from "@/ui/dashboard/components/client/form"
 import { marked } from "marked"
 import { getComic, getComicPage, getComics } from "@/lib/directus/get-comics"
-import { ComicButton } from "@/components/input/button"
+import { ComicButton, SmallComicButton } from "@/components/input/button"
 import { getPages } from "@/lib/directus/get-pages"
 import getComicPath from "@/ui/comic/functions/get-comic-path"
 import { m } from "motion/react"
@@ -30,10 +30,12 @@ import ComicPageThumbnail from "@/components/comic-page-thumbnail"
 
 export default function ClientListPages({
 	pages,
-	path
+	path,
+	children
 }: {
 	path: string,
 	pages: Awaited<ReturnType<typeof getPages>>
+	children?: React.ReactNode
 }) {
 
 	const checkbox = useRef<any>(null)
@@ -96,9 +98,11 @@ export default function ClientListPages({
 							"text-center",
 							"text-xs",
 							"text-current/50",
-							"text-nowrap"
+							"text-nowrap",
+							// "group-has-data-checked/table:opacity-0"
 						)}>
 							#
+
 						</TableCell>
 
 
@@ -119,8 +123,37 @@ export default function ClientListPages({
 						<TableCell className={clsx(
 							"text-xs",
 							"text-current/50",
+							"relative",
 						)}>
-							Title
+							<span className={clsx(
+								"group-has-data-checked/table:opacity-0",
+							)}>
+								Title
+							</span>
+
+							<div className={clsx(
+								"absolute",
+								"top-1/2",
+								"-translate-y-1/2",
+								"hidden",
+								"group-has-data-checked/table:flex",
+								"text-xs",
+								"gap-2",
+								"z-10",
+							)}>
+								<SmallComicButton>Publish <span className={clsx(
+									"sr-only",
+									"lg:not-sr-only"
+								)}>Selected</span></SmallComicButton>
+								<SmallComicButton color="orange">Unpublish <span className={clsx(
+									"sr-only",
+									"lg:not-sr-only"
+								)}>Selected</span></SmallComicButton>
+								<SmallComicButton color="red">Delete <span className={clsx(
+									"sr-only",
+									"lg:not-sr-only"
+								)}>Selected</span></SmallComicButton>
+							</div>
 						</TableCell>
 
 						{/* COMIC PAGE STATUS HEADER */}
@@ -475,5 +508,6 @@ export default function ClientListPages({
 				})}
 			</Table >
 		</TableWrapper>
+		{children}
 	</>
 }
