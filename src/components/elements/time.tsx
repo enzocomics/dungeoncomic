@@ -15,7 +15,7 @@ export function Time({
 		// title={detailedDate(new Date(time))}
 		className={clsx(
 			props.className,
-			"group",
+			"group/time",
 			// "h-full",
 			"relative",
 		)}
@@ -24,8 +24,8 @@ export function Time({
 			<span className={clsx()}>{relativeDate(new Date(time))}</span>
 			<Badge color="black" className={clsx(
 				"opacity-0",
-				"group-hover:opacity-100",
-				"group-hover:duration-0",
+				"group-hover/time:opacity-100",
+				"group-hover/time:duration-0",
 				"transition-opacity",
 				"duration-300",
 				"ease-in-out",
