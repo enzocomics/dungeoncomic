@@ -49,14 +49,31 @@ export function SmallComicButton({
 				"duration-300",
 				// Colors
 				"text-white",
-				color == "red" ? [
+				color == "red" && [
 					"bg-red-500",
 					"border-t-red-400",
 					"border-b-red-600",
 					"hover:bg-red-600",
 					"hover:border-t-red-500",
 					"hover:border-b-red-700",
-				] : [
+				],
+				color == "green" && [
+					"bg-green-500",
+					"border-t-green-400",
+					"border-b-green-600",
+					"hover:bg-green-600",
+					"hover:border-t-green-500",
+					"hover:border-b-green-700",
+				],
+				color == "orange" && [
+					"bg-orange-500",
+					"border-t-orange-400",
+					"border-b-orange-600",
+					"hover:bg-orange-600",
+					"hover:border-t-orange-500",
+					"hover:border-b-orange-700",
+				],
+				!color && [
 					"bg-platform-accent-500",
 					"border-t-platform-accent-400",
 					"border-b-platform-accent-600",
