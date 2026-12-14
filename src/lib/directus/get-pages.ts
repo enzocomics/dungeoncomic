@@ -48,6 +48,38 @@ export const getPages = async ({
 				// Stats
 				"count(likes)",
 				"views",
+
+				// Content
+				{
+					comic_panels: [
+						// Content
+						{
+							panel_image: [
+								"filename_disk",
+								"type",
+								"width",
+								"height",
+								"description",
+							],
+						},
+						"panel_title",
+						"panel_description",
+						// User Input
+						{
+							variables: [
+								"name",
+								"slug",
+								"default_value",
+								"value_prefix",
+								"value_suffix",
+								"prompt",
+								"description",
+								"id",
+							],
+						},
+						"place_after_variables_submitted",
+					],
+				},
 			],
 		}),
 	)
