@@ -103,7 +103,7 @@ export default function ClientListPages({
 
 
 						{/* COMIC THUMBNAIL HEADER */}
-						<TableCell className={clsx(
+						{/* <TableCell className={clsx(
 							// "w-12",
 							"hidden!",
 							"md:table-cell!",
@@ -113,7 +113,7 @@ export default function ClientListPages({
 							"text-nowrap",
 						)}>
 
-						</TableCell>
+						</TableCell> */}
 
 						{/* COMIC PAGE TITLE HEADER */}
 						<TableCell className={clsx(
@@ -238,7 +238,6 @@ export default function ClientListPages({
 							<Checkbox className={clsx(
 								"mx-auto"
 							)}
-
 								checked={selectedPages.includes(page.comic_pagenum)}
 								onChange={(checked) => {
 									// If this is checked, add it to the state of the selected pages array
@@ -248,6 +247,36 @@ export default function ClientListPages({
 											: selectedPages.filter((p) => p !== page.comic_pagenum)
 									)
 								}}
+
+								customImage={
+									<div className={clsx(
+										"relative",
+										"grid",
+										"place-content-center",
+										"rounded",
+										"group-has-data-checked:bg-platform-accent-500",
+									)}>
+										<ComicPageThumbnail page={page}
+											className={clsx(
+												"w-14",
+												"border-2",
+												"border-neutral-300",
+												"group-has-data-checked:grayscale",
+												"group-has-data-checked:opacity-10",
+											)}
+										/>
+										<Icon name="check" className={clsx(
+											"absolute",
+											"left-1/2",
+											"top-1/2",
+											"-translate-1/2",
+											"size-6/12",
+											"opacity-0",
+											"text-white",
+											"group-has-data-checked:opacity-100",
+										)} />
+									</div>
+								}
 							/>
 						</TableCell>
 
@@ -263,7 +292,7 @@ export default function ClientListPages({
 
 
 						{/* COMIC THUMBNAIL */}
-						<TableCell className={clsx(
+						{/* <TableCell className={clsx(
 							// "w-12",
 							"text-center",
 							"hidden!",
@@ -279,7 +308,7 @@ export default function ClientListPages({
 									"group-has-data-checked:grayscale"
 								)}
 							/>
-						</TableCell>
+						</TableCell> */}
 
 
 						{/* COMIC PAGE TITLE */}
