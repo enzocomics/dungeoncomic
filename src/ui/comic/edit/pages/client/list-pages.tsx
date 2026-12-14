@@ -39,18 +39,30 @@ export default function ClientListPages({
 	const [checked, setChecked] = useState(false)
 	const [indeterminate, setIndeterminate] = useState(false)
 	const [selectedPages, setSelectedPages] = useState<Array<number>>([])
-
-	// console.log(selectedPage)
-	// console.log(pages)
+	const allPages = pages.map((page) => page.comic_pagenum)
 
 	useLayoutEffect(() => {
 		const isIndeterminate = selectedPages.length > 0 && selectedPages.length < pages.length
-
 		setChecked(selectedPages.length === pages.length)
 		setIndeterminate(isIndeterminate)
 		checkbox.current.indeterminate = isIndeterminate
-		console.log(isIndeterminate)
 	}, [selectedPages])
+
+	function toggleAll() {
+		// If the "select all" checkbox is clicked:
+		setSelectedPages(
+			// If it's already checked, or indeterminate,
+			checked || indeterminate
+				// Clear the selections
+				? []
+				// Otherwise, add all pages to the selected pages state
+				: allPages
+		)
+		// Set to checked only if it isn't already checked or indeterminate
+		setChecked(!checked && !indeterminate)
+		// Remove indeterminate attribute
+		setIndeterminate(false)
+	}
 
 
 	return <>
@@ -69,6 +81,9 @@ export default function ClientListPages({
 								"cursor-pointer"
 							)}
 								ref={checkbox}
+								checked={checked}
+								indeterminate={indeterminate}
+								onChange={toggleAll}
 							/>
 						</TableCell>
 
