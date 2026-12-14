@@ -9,6 +9,8 @@ export const TableWrapper = (
 		{...props}
 		className={clsx(
 			props.className,
+			"group/table",
+			"relative",
 			"bg-neutral-100",
 			"dark:bg-white/5",
 			"border-2",
