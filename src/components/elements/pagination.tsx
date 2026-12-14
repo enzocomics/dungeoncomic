@@ -137,7 +137,7 @@ export function Pagination({
 									<PaginationLink
 										current={item === page}
 										key={index}
-										href={`${item}`}>
+										href={`${path}/${item}`}>
 										{item}
 									</PaginationLink>
 							}
